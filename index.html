@@ -329,13 +329,13 @@ body {
       <a class="brand" href="index.html">🌅 Horizon 每日情报</a>
       <div class="controls">
         <select id="archiveSelect" class="archive-select" aria-label="历史归档">
-          <option value="2026-12-30-zh.html" selected>2026-12-30 (11条)</option>
+          <option value="2026-12-30-zh.html" selected>2026-12-30 (13条)</option>
         </select>
         <button id="themeBtn" class="theme-btn" type="button" title="切换深浅主题">🌓</button>
       </div>
     </div>
     <div class="pills" id="filterPills">
-      <button class="pill active" data-filter="all">全部 <span>11</span></button><button class="pill" data-filter="sec-0">AI Infra、算子与推理优化 <span>3</span></button><button class="pill" data-filter="sec-1">AI 高效实践、Harness、视频与前沿热点 <span>8</span></button>
+      <button class="pill active" data-filter="all">全部 <span>13</span></button><button class="pill" data-filter="sec-0">实时要闻与宏观财经 <span>6</span></button><button class="pill" data-filter="sec-1">AI Infra、算子与推理优化 <span>2</span></button><button class="pill" data-filter="sec-2">AI 高效实践、Harness、视频与前沿热点 <span>5</span></button>
     </div>
   </div>
 </header>
@@ -343,129 +343,130 @@ body {
 <main class="container">
   <div class="hero">
     <h1>Horizon 每日速递 - 2026-12-30</h1>
-    <p>从 145 条内容中筛选出 11 条重要资讯。</p>
+    <p>从 323 条内容中筛选出 13 条重要资讯。</p>
   </div>
-  <section class="section-group" data-section="sec-0"><div class="section-header"><h2>AI Infra、算子与推理优化</h2><span class="section-count">3 条</span></div><div class="cards"><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/LMCache/LMCache/releases/tag/v0.6.0" target="_blank" rel="noopener noreferrer">LMCache v0.6.0：gRPC-only 传输与直连存储扩展</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>LMCache v0.6.0 是面向 vLLM/SGLang 的 KV Cache 卸载与复用层更新，核心变化是将多进程（MP）传输改为 gRPC-only（移除 ZMQ 客户端/服务端，`--transport zmq` 不再接受），并为未满 chunk 增加独立 L1、扩展 SPDK/NVMe-oF/NDS/cuFile/OpenDS 等直连存储路径，同时补充 Intel XPU、Ascend 与 Apple Silicon 支持。它主要针对 KV Cache 容量与 HBM 卸载、跨进程/跨节点传输以及异构存储 I/O 路径，而不是单个 GPU kernel。发布说明没有给出 TTFT、TPOT、吞吐、带宽或命中率的实测数据，因此这些改动的性能收益尚未验证，可确认的是功能、兼容性与正确性变更。</p>
+  <section class="section-group" data-section="sec-0"><div class="section-header"><h2>实时要闻与宏观财经</h2><span class="section-count">6 条</span></div><div class="cards"><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/world/story20261230-10227271" target="_blank" rel="noopener noreferrer">特朗普称与普京通话 俄乌推进换俘与新年停火</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>美国总统特朗普 12 月 30 日称，他已与俄罗斯总统普京通话，讨论乌克兰战争及定于次日进行的换俘；他在 Truth Social 表示，普京已释放 1000 名囚犯，俄乌将于 12 月 31 日各交换 700 人。俄罗斯国防部同日表示，在美国斡旋下，俄乌当天各交换 350 名战俘，此前本月已有数百人获释。此次换俘数小时后，由美国斡旋的 48 小时新年停火将生效，为三次圣诞与新年停火中的第二次。特朗普还称，他强烈感觉普京希望结束战争，欧洲领导人也希望和平；其关于换俘规模的说法与俄方当天公布的数字不一致。</p>
+<p>rss · 联合早报·实时国际 · 12月30日 14:33</p>
+<p><strong>「背景脉络」</strong> 俄乌战争持续之际，双方近期通过换俘和短期停火进行有限接触，美国参与斡旋。本月早些时候已有数百名战俘获释返家，此次安排延续了这一进程。</p>
+<p><strong>「核心影响」</strong> 大规模换俘将直接使数百名战俘返家，并可能为后续人道安排积累互信；但 48 小时停火期限短暂，尚不足以改变战事总体走向。</p>
+<p><strong>标签</strong>: <code>#地缘政治</code>, <code>#国际要闻</code>, <code>#俄乌战争</code>, <code>#外交斡旋</code>, <code>#停火换俘</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/world/story20261230-10227169" target="_blank" rel="noopener noreferrer">古巴总统否认无人机对美构成威胁</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>古巴总统迪亚斯-卡内尔 12 月 30 日接受电台采访时说，美方为证明 12 月 28 日袭击哈瓦那而展示的照片中，许多无人机是商用无人机，按其重量、特性、体积和航程从未对美国构成威胁。他批评美军袭击“极其荒谬”，并称部分遭袭设施其实是厨房电器和其他家居用品的组装厂。美国总统特朗普表示，此次精确打击针对古巴的进攻性无人机和导弹项目，以消除美国面临的安全威胁；多名听取政府简报的美国民主党议员则称，未看到情报显示古巴构成迫在眉睫的威胁。</p>
+<p>rss · 联合早报·实时国际 · 12月30日 14:02</p>
+<p><strong>「背景脉络」</strong> 此次争议源于 2026 年 12 月 28 日美军对哈瓦那港发动的空袭。据美方官员和媒体报道，美军从古巴领空外打击了哈瓦那四座存放古巴军方水下及空中无人机的仓库，美国防长赫格塞思称 F-35 隐形战机参与了打击。</p>
+<p><strong>「核心影响」</strong> 美古关系因军事打击和相互指责进一步紧张，古巴公开质疑美方动武依据，围绕袭击合法性的外交争执将成为两国关系焦点。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba" target="_blank" rel="noopener noreferrer">2026 United States attack on Cuba - Wikipedia</a></li>
+<li><a href="https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk" target="_blank" rel="noopener noreferrer">What we know about the US strikes on Cuba | CNN Politics</a></li>
+<li><a href="https://www.cbsnews.com/news/cuba-us-military-strikes/" target="_blank" rel="noopener noreferrer">U.S. military launches strikes against Cuba following weeks ...</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#地缘政治</code>, <code>#国际要闻</code>, <code>#军事冲突</code>, <code>#美古关系</code>, <code>#政策动态</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/world/story20261230-10225991" target="_blank" rel="noopener noreferrer">特朗普称美古谈判顺利 古巴否认沟通</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>美国总统特朗普 12 月 29 日在佛罗里达州海湖庄园会晤“美洲之盾”联盟成员国领导人时称，国务卿鲁比奥正与古巴方面对话，谈判进展“极为顺利”，但美方耐心有限，不排除进一步采取军事行动。古巴驻新加坡大使卢纳 12 月 30 日在新加坡记者会上断然否认双方存在任何沟通，称古巴未与美方进行谈判，但愿在相互尊重主权的前提下对话。据报道，美军于周一（12 月 28 日）空袭古巴后，古巴已宣布与美国断交、限令美国外交人员离境并暂停移民遣返航班，古巴革命武装力量进入全面战备状态。</p>
+<p>rss · 联合早报·实时国际 · 12月30日 13:26</p>
+<p><strong>「背景脉络」</strong> 美方以古巴无人机构成安全威胁作为对古动武理据，但相关情报的可靠性受到质疑。路透社引述知情人士称，以色列曾提供伊朗向古巴运送无人机的情报，而美国情报部门过去一年收集的信息未能证实这一说法；古巴总统迪亚斯-卡内尔则称，美方公布照片中的许多无人机属于商用机型，从未对美国构成威胁。</p>
+<p><strong>「核心影响」</strong> 古巴断交、限令美国外交人员离境并暂停移民遣返航班，直接冲击双边外交与移民合作；古巴革命武装力量进入全面战备，地区军事风险上升。美国联邦航空管理局已放宽对古巴大部分空域的限制，巴拿马航空随后恢复巴拿马与古巴之间的白天航班，航空运行出现有限缓和。</p>
+<p><strong>标签</strong>: <code>#地缘政治</code>, <code>#国际要闻</code>, <code>#美古关系</code>, <code>#军事冲突</code>, <code>#政策动态</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/world/story20261230-10226280" target="_blank" rel="noopener noreferrer">空袭加剧美古谈判阻力 鲁比奥斡旋承压</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>美国于 12 月 28 日对古巴军事设施发动空袭，引发美国国内抗议；明尼阿波利斯 12 月 29 日出现反对对古巴动武的示威。特朗普 12 月 29 日表示正筹划与古巴谈判，并称国务卿鲁比奥已受命向古方传达美方条件、几乎每天甚至每小时都在沟通。但《华尔街日报》援引知情人士称，截至当天美古尚未正式重启谈判，美方仍在通过古巴中间人接触；哈瓦那在空袭后拒绝在军事压力下谈判。</p>
+<p>rss · 联合早报·实时国际 · 12月30日 12:06</p>
+<p><strong>「背景脉络」</strong> 此前美古谈判已陷入停滞，但古巴官员过去一年表现出更强意愿，愿将部分国家控制的经济领域私有化，并探讨一些政治改革可能性。美国原希望以秘密且循序渐进的方式推动古巴政治和经济改革，而鲁比奥长期被哈瓦那视为施压政策的主要推手。</p>
+<p><strong>「核心影响」</strong> 短期内，美古正式谈判更难重启，美方仍在寻求通过中间人接触，鲁比奥的斡旋空间收窄。军事施压还抬高了部分古巴流亡者对政权变化的期待，但鲁比奥本人强调彻底颠覆古巴政治体制绝非易事。</p>
+<p><strong>标签</strong>: <code>#国际要闻</code>, <code>#地缘政治</code>, <code>#美古关系</code>, <code>#外交谈判</code>, <code>#军事冲突</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/world/story20261230-10225924" target="_blank" rel="noopener noreferrer">安理会紧急会议谴责美国打击古巴 美方外交孤立</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>据联合早报报道，联合国安理会 12 月 29 日就美国对古巴发动军事打击召开紧急会议，31 个发言国家中仅哥伦比亚表示完全支持美方行动，俄罗斯、中国、法国和英国均谴责或拒绝支持。美国常驻联合国代表沃尔兹在会上称，特朗普下令打击是为保护美国本土免受古巴“日益增长的进攻性军事威胁”，古巴代表古斯曼则斥之为非法军事侵略。会议持续三小时，未达成正式决议；拉美“美洲之盾”14 名领导人中至少七人缺席特朗普会晤，多数成员呼吁克制或斡旋。</p>
+<p>rss · 联合早报·实时国际 · 12月30日 11:58</p>
+<p><strong>「背景脉络」</strong> 此次安理会紧急公开会应中国和俄罗斯要求召开。联合国秘书长在会上谴责美国对古巴动武，大多数国家支持古巴捍卫主权和尊严。</p>
+<p><strong>「核心影响」</strong> 美国国内，众议院预计于 1 月 5 日就限制特朗普未来对古巴动武权力的决议案进行表决；国际上，英法等盟友未予支持、拉美多国呼吁克制，短期内美方行动面临国会与外交双重压力。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.guancha.cn/GuoJi%C2%B7ZhanLue/2026_12_30_914517.shtml" target="_blank" rel="noopener noreferrer">英法常驻 联 合 国 代表：不支持 美 国 对 古 巴 发动军事 打 击</a></li>
+<li><a href="https://www.fmprc.gov.cn/fyrbt_673021/202612/t20261230_12088687.shtml" target="_blank" rel="noopener noreferrer">2026 年 12 月 30...</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#国际要闻</code>, <code>#地缘政治</code>, <code>#联合国</code>, <code>#美古关系</code>, <code>#外交动态</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/world/story20261230-10225424" target="_blank" rel="noopener noreferrer">美军空袭古巴 民众深陷两难</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>据法新社报道，12 月 28 日美军空袭古巴首都哈瓦那的军事设施；美国总统特朗普称，此次“精准打击”旨在消除古巴无人机和导弹计划对美国构成的威胁，并提及要终结古巴共产党近 70 年的统治。空袭次日，哈瓦那港区卡萨布兰卡居民描述持续恐惧与生活困境，有人担心美军再次来袭，也有人希望长期短缺的现状出现改变。白宫对空袭原因及是否会继续行动发出相互矛盾的信号，美方后续意图仍不明朗。</p>
+<p>rss · 联合早报·实时国际 · 12月30日 11:21</p>
+<p><strong>「背景脉络」</strong> 此次空袭发生在美古关系持续紧张、美国对古巴实施石油封锁并造成严重能源与物资短缺的背景下。特朗普政府将哈瓦那的无人机和导弹计划列为打击理由，并威胁若谈判停滞将再度动武；防务专家则质疑该计划是否构成严重威胁。</p>
+<p><strong>「核心影响」</strong> 短期内，空袭后的安全恐慌可能与古巴既有的停电、粮食和药品短缺叠加，进一步挤压民众生活与公共服务；在政策层面，白宫信号矛盾使美古谈判前景和地区局势更趋不确定。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis" target="_blank" rel="noopener noreferrer">Trump claims Cuban drones posed a threat to the US .... | The Guardian</a></li>
+<li><a href="https://www.bloomberg.com/news/articles/2026-12-28/trump-s-cuba-strikes-test-us-primacy-and-split-the-hemisphere" target="_blank" rel="noopener noreferrer">Trump Orders Airstrikes on Cuba , Threatens More if... - Bloomberg</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#地缘政治</code>, <code>#国际要闻</code>, <code>#古巴</code>, <code>#美国</code>, <code>#军事冲突</code></p></div></article></div></section>
+<section class="section-group" data-section="sec-1"><div class="section-header"><h2>AI Infra、算子与推理优化</h2><span class="section-count">2 条</span></div><div class="cards"><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/LMCache/LMCache/releases/tag/v0.6.0" target="_blank" rel="noopener noreferrer">LMCache v0.6.0：gRPC 统一传输与直连存储扩展</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>LMCache v0.6.0 是面向 LLM 推理的 KV Cache 分层缓存与前缀复用系统更新，主要服务 vLLM、SGLang 等引擎，通过将 KV 从 HBM 下沉到 L1/L2 及直连存储，并统一多进程传输，缓解长上下文和高并发下的显存容量与 KV 搬运瓶颈。该版本的头条变更是 MP 传输只保留 gRPC（移除 ZMQ）、为 unfull chunk 增加独立 L1、新增 OpenDS、Ascend NDS、XPU cuFile、SPDK、Mooncake NVMe-oF 等直连存储路径，并扩大 Intel XPU、Ascend、Apple Silicon 支持。发布说明未给出任何 TTFT、TPOT、吞吐、带宽或加速比实测数据，因此这些属于功能性变更，而非已验证的性能提升。</p>
 <p>github · travisVux · 12月30日 01:59</p>
-<p><strong>「技术方案与数据」</strong> 传输层：v0.6.0 将 gRPC 设为唯一 MP transport，删除 ZMQ client/server，`--transport zmq` 不再被接受；已有 `tcp://` URL 仍可用，但会解析到 gRPC，因此 ZMQ 客户端与服务端必须一起升级。这是破坏性迁移，发布说明未给出 gRPC 相对 ZMQ 的延迟或吞吐对比。</p>
-<p>未满 chunk 的 L1：新增 `--unfull-chunk-l1-size-gb`，默认值为 `0`，此时服务端不存储任何 unfull chunk；使用 `save_unfull_chunk` 的部署必须显式调大。该路径现在兼容 EAGLE/MTP 推测解码并直接拷贝，同时把 unfull-chunk tail 排除在 L2 之外，并用 lookup 自身 token 计算 chunk hash，避免错误复用。</p>
-<p>直连存储与 I/O：新增 OpenDS、Ascend NPU-Direct-Storage（NDS）和 Intel XPU cuFile 的 L1 后端；SPDK raw-block 引擎支持 zero-copy DMA；Mooncake 可写入 NVMe-oF SSD pool。配套改动包括 native 3FS（`usrbio`）L2 eviction、`fs_native` 的 `O_DIRECT` 对齐校验、NVMe DMA context 中 aligned GDS transfer 重叠、对大 pinned pool 的 native host registration 分块，以及在 preopen CUDA IPC mapping 时释放 GIL。</p>
-<p>硬件与框架集成：Intel XPU 增加 LMCache-driven mode 和 object group transfer，并允许 `--l1-mlock`；Ascend MP native core 移入 LMCache；发布 Apple Silicon CPU wheel；ROCm event backend 增加可选 host event wait。SGLang MP 侧支持 packed token prefixes，将 load/store readiness 检查合并为一次 reduction，并恢复缺失的 worker registration；同时等待所有 TP/PP rank 注册 KV cache、按 lookup leader 的 instance ID 路由 KV layout、跳过 GPU 已覆盖前缀的 LMCache lookup，并注册 QSA indexer 与 quantized MHA scale buffer。vLLM 侧支持 pipeline-wide KV cache groups、在 step 之间轮询已完成传输、校验 request offload limit 与 shard geometry，并在推测解码的 lazy offload 中扣住 lookahead token。</p>
-<p>正确性修复集中在 KV layout 路由、TP/PP rank 注册、跨 TP rank 的 sliding-window MLA 去重、Mamba detached checkpoint 的全 chunk 边界存储与 boundary-state block 释放，以及 GDR/NIXL/Mooncake 的并发与生命周期竞态（P2P lookup 地址保留、按 object group/KV rank 行服务、NIXL pool slot 泄漏、Mooncake TE multi-buffer batch completion race）。性能条目包括跳过无响应 P2P peer、FS adapter 单 executor job 批量存储、移除 inline KV transfer 额外拷贝、每 batch 只检查一次 key identity、避免 ARC victim selection 全表快照等；Python DRAM prefetch hit probe 批处理先合并后回滚，本版本未启用。发布说明未提供 GPU 型号、batch/sequence 条件、精度设置或任何基线数据。</p>
-<p><strong>「工程启示」</strong> 若使用 ZMQ 或 `save_unfull_chunk`，升级前必须同步改造传输并显式设置 `--unfull-chunk-l1-size-gb&gt;0`；直连存储路径还需验证 `O_DIRECT`/对齐、zero-copy DMA 与目标硬件后端是否匹配。由于没有公开的 TTFT/TPOT/吞吐数据，生产部署应先在自己的模型、序列长度和存储栈上做 A/B，并回归命中率、带宽与正确性。</p>
-<p><strong>标签</strong>: <code>#KV cache</code>, <code>#LMCache</code>, <code>#LLM inference</code>, <code>#SGLang</code>, <code>#vLLM</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta46" target="_blank" rel="noopener noreferrer">FlashAttention FA4 beta46：SM120 大 head_dim 与 GQA MLA 解码支持</a> </h3></div><span class="score-badge score-mid">★ 6.0</span></div><div class="card-body"><p>FlashAttention 发布 fa4-v4.0.0.beta46，继续完善基于 CuTe 的 SM90 与 SM120/SM121 注意力 kernel：SM90 前向跳过冗余 V 描述符更新，SM120/SM121 新增 head_dim=512 前向及 (128,512) GQA MLA 解码路径。该版本还接入 QuACK 的 mixed const_expr if 重写，并将自动 SplitKV 的部分输出 scratch 上限设为 2 GiB，主要针对大 head_dim 注意力、MLA 解码的 kernel 覆盖与临时显存占用。发布说明未给出任何基准测试、基线、序列/批大小或精度条件，因此性能收益与生产可用性尚未验证。</p>
+<p><strong>「技术方案与数据」</strong> 传输层方面，v0.6.0 将 gRPC 设为唯一 MP 传输，删除 ZMQ client/server，`--transport zmq` 不再被接受；已有 `tcp://` URL 仍可用，但会解析到 gRPC，因此 ZMQ 客户端与服务端必须一起升级。缓存粒度方面，unfull chunk 获得独立 L1：`--unfull-chunk-l1-size-gb` 默认值为 0，此时服务端不存储 unfull chunk，需显式设为大于 0 才启用；该路径现已兼容 EAGLE/MTP 投机解码，并改为直接拷贝。存储路径方面，新增 OpenDS、Ascend NPU-Direct-Storage、XPU cuFile 等 L1 后端，以及带零拷贝 DMA 的 SPDK raw-block 引擎和 Mooncake 写入 NVMe-oF SSD 池；这些能力依赖对应硬件、驱动与部署配置。硬件与集成方面，Intel XPU 增加 LMCache-driven 模式和 object group transfer，Ascend MP native core 进入 LMCache，发布 Apple Silicon CPU wheel；SGLang MP connector 支持 packed token prefixes、将 load/store readiness 检查合并为一次 reduction，并恢复缺失的 worker 注册；vLLM 侧支持在 step 之间轮询已完成的传输，以及 pipeline-wide KV cache groups。性能相关改动包括在 NVMe DMA context 中重叠对齐的 GDS 传输、移除 inline KV 传输的额外拷贝、预打开 CUDA IPC 映射时释放 GIL、跳过无响应 P2P peer、FS adapter 将 bounded batch 合并为一个 executor job、coordinator 只哈希一次 token 并复用 TokenHasher，以及避免 ARC victim selection 的全表快照。需要注意，发布说明没有给出上述优化的实测收益；其中 Python DRAM prefetch hit probes 批处理先合并后回滚，本版本未启用。</p>
+<p><strong>「工程启示」</strong> 对前缀复用明显、长上下文、多实例共享 KV，或需要把 KV 下沉到 NVMe/远端存储的 vLLM/SGLang 部署，这个版本值得评估，尤其是异构 XPU/Ascend 环境；但它是带破坏性变更的 changelog 版本，升级前必须统一完成 ZMQ→gRPC 迁移，并在启用 `save_unfull_chunk` 时显式设置 `--unfull-chunk-l1-size-gb` 大于 0。由于没有公开的 TTFT/TPOT/吞吐实测，生产上线前应在本 workload 上复测缓存命中率、PCIe/NVMe 带宽和尾延迟。</p>
+<p><strong>标签</strong>: <code>#LMCache</code>, <code>#KV cache</code>, <code>#LLM inference</code>, <code>#SGLang</code>, <code>#direct storage</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta46" target="_blank" rel="noopener noreferrer">FlashAttention FA4 beta46：CuTe 与 SM120/SM121 MLA decode 更新</a> </h3></div><span class="score-badge score-mid">★ 6.0</span></div><div class="card-body"><p>该条目是 Dao-AILab/flash-attention 的 fa4-v4.0.0.beta46 增量发布说明，核心改动集中在 CuTe 内核：SM90 前向跳过冗余 V 描述符更新、SM120/SM121 增加 head_dim=512 前向与 (128,512) GQA MLA decode、SplitKV 自动 partial-output scratch 上限设为 2 GiB，并可选启用 QuACK 的 mixed const_expr if 重写。发布说明未提供实现细节、基准测试或实测加速比，因此这些改动只能视为内核覆盖与内存/代码生成优化，不能视为已验证的吞吐或延迟提升。目标瓶颈涉及 attention 内核的 descriptor 更新开销、MLA decode 形状支持以及 SplitKV 的显存占用，但具体影响未量化。</p>
 <p>github · github-actions[bot] · 12月30日 08:11</p>
-<p><strong>「技术方案与数据」</strong> 本次变更集中在 CuTe 后端。SM90 的 local forward 通过跳过重复的 V descriptor 更新，减少前向流水线中的描述符维护开销；SM120/SM121 则把前向支持扩展到 head_dim=512，并增加 (128,512) 的 GQA MLA decode 形状，覆盖此前缺失的大头维注意力与分组查询 MLA 解码。CuTe 路径还选择启用 QuACK 的 mixed const_expr if 重写，按 PR 标题属于编译期条件分支/代码生成层面的改动；SplitKV 自动 partial-output scratch 被限制在 2 GiB，以约束 split-KV 场景的临时显存。发布说明没有披露 tile 大小、warp specialization、TMA/WGMMA 流水、量化精度、吞吐或延迟数据，也没有说明 2 GiB 上限触发后的回退策略，实际影响需在目标 GPU 与负载上复测。</p>
-<p><strong>「工程启示」</strong> 最直接的受益者是 SM120/SM121 上需要 head_dim=512 前向或 (128,512) GQA MLA 解码的负载，以及受 SplitKV 临时显存峰值困扰的部署；SM90 用户则只获得描述符更新开销的潜在下降。由于这是 beta 版本且没有公开 benchmark，上线前应先在目标 GPU、实际 batch/序列和精度配置下验证吞吐、数值正确性及 scratch 上限行为。</p>
-<p><strong>标签</strong>: <code>#FlashAttention</code>, <code>#CuTe</code>, <code>#CUDA kernel</code>, <code>#MLA decode</code>, <code>#SplitKV</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu" target="_blank" rel="noopener noreferrer">vLLM-Omni 推出 Cloud TPU v7x 扩散模型后端</a> </h3></div><span class="score-badge score-mid">★ 6.0</span></div><div class="card-body"><p>Google 与 Inferact 发布 vLLM-Omni 的 Cloud TPU 后端 vllm-omni-torchtpu 0.34.0，面向 TPU v7x（Ironwood）上的 FLUX、Qwen-Image、Wan 和 LTX-2 扩散模型图像/视频生成推理服务。该版本以 Pallas flash attention、Wan 的融合 QK-norm/RoPE 内核、可选 torch.compile，以及 TP/CFG/Ulysses/ring 并行支持单机最多 8 颗 TPU v7x，属于功能与模型覆盖层面的发布。官方未公布 TFLOPS、带宽、延迟、吞吐或显存数据，因此没有可验证的加速比；仅说明 PR CI 与 nightly 输出对齐 diffusers 参考结果。</p>
-<p>rss · vLLM Official Blog · 12月30日 00:00</p>
-<p><strong>「技术方案与数据」</strong> 该后端是 vLLM-Omni 的 out-of-tree platform plugin，位于 vllm-torchtpu-core 之上，由后者提供 vLLM 的 TPU 平台能力；安装后 vLLM-Omni 自动检测插件。vLLM-Omni 的 diffusion engine、workers、model runner、schedulers 和 OpenAI 兼容 API server 均无需修改即可运行，插件只补齐 TPU 侧的 attention、Pallas 内核与分布式初始化。</p>
-<p>内核与编译：Pallas flash attention 是默认 diffusion attention 后端，PyTorch SDPA 作为 fallback；Wan 使用融合 QK-norm 与 RoPE 的 Pallas 内核。模型默认 eager 执行，FLUX、Qwen-Image、Wan 的 transformer 可通过设置 VLLM_OMNI_COMPILE 启用 torch.compile；LTX-2 的编译支持仍在路线图中。由于 TPU 会在每个新的分辨率、帧数或步数上首次编译模型，官方建议先发一个 warm-up 请求再测延迟。</p>
-<p>并行方式：单机最多 8 颗 TPU v7x，暂不支持多主机。--tensor-parallel-size 切分模型权重；--cfg-parallel-size 将 classifier-free guidance 的条件与无条件分支分开；--ulysses-degree 做序列并行并在设备间交换 attention heads；--ring-degree 做 ring attention，在设备环上传递 key/value 块。示例以 v7x-8 主机通过 CFG 与 Ulysses 并行服务 Wan2.2 image-to-video。</p>
-<p>模型覆盖：PR CI 验证 FLUX.1 schnell、Qwen-Image-Edit、Wan 2.1 T2V 1.3B；nightly 额外覆盖 FLUX.1 dev、FLUX.2 klein 4B、Qwen-Image、Qwen-Image-Edit-2511、Wan 2.1 T2V 14B、LTX-2，以及 Wan 2.1 I2V 480P/720P、VACE 1.3B、Wan 2.2 I2V A14B、TI2V 5B。测试在 TPU v7x 上跑 PR CI 与 nightly 单芯片/多芯片任务，输出与 diffusers 参考结果比对。</p>
-<p>部署约束：需要 Python 3.12；vllm-torchtpu 与 vllm-omni-torchtpu 必须同版本，并针对同一 vLLM release 构建，因为二者都在运行时 patch vLLM；使用 PyTorch CPU index 避免 CUDA wheels 进入 TPU 主机。后续路线包括多主机 serving、TPU v6e 的 diffusion recipes、LTX-2 的 torch.compile、shape bucketing、经质量检查后的 TeaCache/Cache-DiT 缓存、FP8 支持，以及语音模型和 MiniMax-H3、HunyuanVideo 1.5 等模型。此次发布未给出任何性能基准或精度数据。</p>
-<p><strong>「工程启示」</strong> 对希望在单机 TPU v7x 上用 vLLM-Omni 统一栈服务 FLUX、Qwen-Image、Wan、LTX-2 的团队，这个后端提供了可试用的路径，但当前更像功能落地而非性能已验证的生产方案。上线前应重点验证目标分辨率/帧数/步数下的首次编译与预热成本、与 diffusers 的数值一致性，以及多主机、FP8 和缓存等尚未支持的能力。</p>
-<p><strong>标签</strong>: <code>#vLLM</code>, <code>#TPU</code>, <code>#Pallas kernels</code>, <code>#diffusion serving</code>, <code>#parallelism</code></p></div></article></div></section>
-<section class="section-group" data-section="sec-1"><div class="section-header"><h2>AI 高效实践、Harness、视频与前沿热点</h2><span class="section-count">8 条</span></div><div class="cards"><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">Agent Sprite Forge：提示词生成 2D 游戏资产与可玩小游戏</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>0x0funky/agent-sprite-forge 是一个登上 GitHub 日榜的 Agent Skills 仓库，可将提示词转成 2D 游戏角色、动作、地图，并进一步生成可在浏览器直接游玩的完整小游戏。仓库以 Python 为主，收录时约有 14,590 星、单日新增 2,252 星；但现有材料只提供了能力描述和热度，尚未给出生成质量、运行依赖、成本或可复现性细节。</p>
-<p>github · 0x0funky · 12月30日 18:27</p>
-<p><strong>「背景与机制」</strong> 它把 2D 角色、动作、地图乃至可玩小游戏的生成封装为可复用的 Agent Skills，重点是在现有代理中加装一套资产生成工作流。仓库标签覆盖 Claude Code、Codex、Gemini、Grok 等环境，并配有 playable-games 文档，定位更接近跨代理的技能包，而非单一绘图工具。</p>
-<p><strong>「实战上手建议」</strong> 想验证的话，先用一个最小需求（例如单角色、一张地图、一个浏览器小游戏）跑通仓库流程，检查角色动作是否连贯、地图是否可用，再决定是否接入自己的代理工作流；现有材料没有给出生成质量、依赖和成本数据，别把热度当作生产可用性的证明。</p>
+<p><strong>「技术方案与数据」</strong> SM90 的 CuTe 改动是在 local forward 中跳过冗余的 V 描述符更新，减少重复的 descriptor 配置开销；这属于内核指令/流水线层面的微优化，但发布说明没有给出前后对比。SM120/SM121 新增 head_dim=512 的前向路径，以及形状为 (128,512) 的 GQA MLA decode 路径，扩展了 FA4 在这些 GPU 上的大 head_dim 与 decode 场景覆盖；decode 通常受 KV Cache 读取带宽和低 batch 下 Tensor Core 利用率限制，但该 release 未披露 batch、序列长度、精度或实测数据。QuACK 的 mixed const_expr if 重写是可选接入的编译期代码生成优化，具体启用方式和收益未说明。SplitKV 将自动 partial-output scratch 上限设为 2 GiB，用于约束极端形状下的临时显存占用；超限后的回退策略、对 split 并行度的影响以及性能代价均未说明。整体上，这是一份简短 changelog，没有 benchmark、精度路径或端到端 TTFT/TPOT 数据，无法验证对 HBM 带宽或 Tensor Core 利用率的实际改善。</p>
+<p><strong>「工程启示」</strong> 若你在 SM90 上使用 FA4 CuTe 前向，或在 SM120/SM121 上需要 head_dim=512 与 MLA decode，这个 beta 值得纳入回归测试；但上线前应按自己的 batch、序列长度和精度复测，并重点检查 SplitKV 的 2 GiB scratch 上限对显存占用与并行度的影响。当前没有公开 benchmark，不能把 changelog 当作性能承诺。</p>
+<p><strong>标签</strong>: <code>#FlashAttention</code>, <code>#CuTe</code>, <code>#SM120</code>, <code>#MLA decode</code>, <code>#SplitKV</code></p></div></article></div></section>
+<section class="section-group" data-section="sec-2"><div class="section-header"><h2>AI 高效实践、Harness、视频与前沿热点</h2><span class="section-count">5 条</span></div><div class="cards"><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">Agent Sprite Forge：从提示词生成 2D 游戏素材与可玩浏览器游戏</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>0x0funky/agent-sprite-forge 是一个用 Python 编写的开源 Agent Skills 集合，仓库称其能把一句请求转成 2D 游戏素材——角色、动作、地图——并进一步产出可在浏览器中游玩的完整游戏。当前可核实的是项目定位与热度：14,698 星、今日新增 2,252 星；但公开元数据没有披露具体技能组成、生成管线或可复现示例。因而“从提示词直接生成可玩浏览器游戏”目前更像仓库层面的能力声明，落地前应先用小项目验证其产物格式与可玩性。</p>
+<p>github · 0x0funky · 12月30日 22:30</p>
+<p><strong>「背景与机制」</strong> 它属于 Agent Skills 生态，仓库标签覆盖 Claude Code、Codex、Gemini 等代理环境，定位更偏向把角色、动作、地图等 2D 游戏资产串成可调用的技能包，而非通用绘图。第三方技能目录还将其描述为从提示词生成精灵表、透明 PNG 帧、动画 GIF 和地图，说明其落点在游戏美术生产管线，而非单张概念图。</p>
+<p><strong>「实战上手建议」</strong> 建议先做一个最小垂直切片：让技能生成一个角色、一组动作帧和一张地图，再导出为可玩浏览器 demo，检查素材能否直接进引擎、动作是否连贯、地图是否可用；验证通过后再考虑把“整局游戏生成”纳入工作流。当前元数据未给出生成管线与复现步骤，试跑前应先确认依赖、输出格式和单次生成成本。</p>
 <details><summary>参考链接</summary>
 <ul>
 <li><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">GitHub - 0 x 0 funky / agent - sprite - forge : Agent skills that turn...</a></li>
-<li><a href="https://github.com/0x0funky/agent-sprite-forge/blob/main/docs/playable-games.md" target="_blank" rel="noopener noreferrer">agent - sprite - forge /docs/playable- games .md at main...</a></li>
+<li><a href="https://aiticker.site/skills/0x0funky/agent-sprite-forge/" target="_blank" rel="noopener noreferrer">Agent Sprite Forge — Agent Skills : install, README &amp; stats</a></li>
 
 </ul>
 </details>
 
-<p><strong>标签</strong>: <code>#agent skills</code>, <code>#AI game generation</code>, <code>#browser games</code>, <code>#GitHub trending</code>, <code>#agent workflows</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers：技能驱动的智能体开发方法论</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>obra/superpowers 是一个以可复用技能形式分发的智能体技能框架与软件开发方法论，当前以 Shell 项目登上 GitHub 日榜。现有条目只给出 345,995 星标和单日新增 584 星等趋势元数据，没有 SKILL.md 内容、安装步骤或工作流示例。因而目前能确认的是其作为技能/方法论层的关注度，尚不能据此验证完整实现或复现效果。</p>
-<p>github · obra · 12月30日 18:27</p>
-<p><strong>「背景与机制」</strong> 项目页将其描述为一套完整的软件开发方法论，建立在可组合技能和初始指令之上，并确保智能体实际调用这些技能（tool-2-1）。第三方介绍称它以 Markdown 文件夹形式作为 Claude Code 插件分发，并可跨 Claude Code、Cursor、OpenAI Codex、GitHub Copilot CLI、Gemini 等宿主使用（tool-2-2）。这使它更像可移植的技能层，而不是只绑定某个宿主的单次提示词。</p>
-<p><strong>「实战上手建议」</strong> 先审查其可复用技能的组织方式与适用边界，再在 Claude Code 等宿主中小范围试用；当前只有趋势元数据，缺少安装步骤和效果证据，不宜直接用于生产。</p>
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">GitHub - obra / superpowers : An agentic skills framework &amp; software...</a></li>
-<li><a href="https://blog.marcnuri.com/superpowers-claude-code-skills-framework" target="_blank" rel="noopener noreferrer">Superpowers : The Claude Code Skills Framework ... - Marc Nuri</a></li>
-
-</ul>
-</details>
-
-<p><strong>标签</strong>: <code>#agent skills</code>, <code>#SKILL.md</code>, <code>#agent harness</code>, <code>#Claude Code</code>, <code>#open-source</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://x.com/dotey/status/2138193486511780192" target="_blank" rel="noopener noreferrer">translate-book：整本书并行翻译的 Agent Skill</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>宝玉推荐的 translate-book 是一个开源 Agent Skill，可把 EPUB、MOBI、PDF、DOCX 或 Markdown 整本书拆成大量文本块，先抽样生成共享术语表并统计词频，再派多个子代理并行翻译，合并前用脚本逐块核对原文与译文是否对齐。它最终输出逐段对照的双语离线网页，也能打包为电子书、Word 或 PDF。项目还提供漫画翻译模式：用 OCR 和 Pillow 提取气泡文字及坐标，再用 HTML/CSS 将译文覆盖回原图。</p>
-<p>rss · X @dotey (宝玉 / AI 汇总与工作流) · 12月30日 08:40</p>
-<p><strong>「背景与机制」</strong> 整本书翻译的难点不只是上下文长度，还在于跨章节术语一致性和长任务的分批处理；translate-book 用“拆块 + 共享术语表 + 并行子代理 + 合并前校验”的流程来处理。它被描述为面向 Claude Code、Codex、Cursor、OpenClaw 等 Agent Skills 兼容客户端的技能，项目说明提到拆块后由 8 个并行子代理翻译、校验并合并。</p>
-<p><strong>「实战上手建议」</strong> 想直接试用，可先装好 Python 3.9+、Pandoc 和 Calibre（Windows 需通过 WSL 运行），再按仓库说明调用该 Skill；遇到扫描版或公式、表格密集的 PDF，先用 MinerU 或 Marker 做版面解析并转成 Markdown 再翻译。漫画模式采用 OCR 坐标加 HTML/CSS 文字覆盖，成本低于整图翻译，但版式还原效果需要按实际漫画验收。</p>
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://github.com/deusyu/translate-book" target="_blank" rel="noopener noreferrer">GitHub - deusyu / translate - book : An Agent Skill for Claude Code...</a></li>
-<li><a href="https://github.day/resources/translate-book" target="_blank" rel="noopener noreferrer">translate - book : Agent skill for Codex, Claude Code · StarDay</a></li>
-<li><a href="https://botmarket.bot/skill/github-deusyu-translate-book" target="_blank" rel="noopener noreferrer">translate - book — BotMarket</a></li>
-
-</ul>
-</details>
-
-<p><strong>标签</strong>: <code>#agent skills</code>, <code>#AI workflow</code>, <code>#parallel agents</code>, <code>#translation</code>, <code>#open source</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills：真实工程 Agent 技能库</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>mattpocock/skills 是一个登上 GitHub 日榜的仓库，把作者 `.agents` 目录中的 agent skills 集中公开，定位为面向真实工程实践的技能集合，当前以 Shell 为主。它本身不是新模型或 harness，而是可被 agent 复用的技能/工作流集合；仓库今日新增 1,703 stars，总 stars 为 362,122。由于现有元数据没有列出具体技能清单或实现细节，实际可复用性仍需进入仓库核验。</p>
-<p>github · mattpocock · 12月30日 18:27</p>
-<p><strong>「背景与机制」</strong> 安装入口是 `npx skills @latest add mattpocock/skills`：安装器可指定 Cursor、OpenCode、Devin、Windsurf、Amp、Pi 等 agent，省略 `-a` 则交互选择，并提示纳入 `setup-matt-pocock-skills`；更新时运行 `npx skills @latest update` 后重新 add 以获取新技能 [tool-1-1]。作者站点把它描述为面向不愿放弃工程标准的工程师的实用技能系统，安装后通过 slash command 调用 [tool-1-2]；第三方介绍称其覆盖 TDD 等真实工程工作流，并称其为 agent 生态中曝光度最高的技能集合之一 [tool-1-3]。</p>
-<p><strong>「实战上手建议」</strong> 先进入仓库核对 `.agents` 目录中的具体技能与 Shell 脚本依赖，挑一个与当前 agent harness 兼容的技能小范围试用，再决定是否批量引入；仅凭当前元数据无法判断技能质量、维护活跃度或跨 agent 行为差异。</p>
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#2D game art</code>, <code>#browser games</code>, <code>#AI workflow</code>, <code>#open-source</code></p></div></article><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills：工程师的 Agent 技能库</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>mattpocock/skills 是 Matt Pocock 开源的个人 .agents 技能集合，定位为“给真正工程师的技能”，供其他工程师直接复用。仓库以 Shell 为主，当前出现在 GitHub daily trending 榜单，约 36.2 万星、单日新增 1,703 星。它本身不是新模型或新运行时，而是把作者日常使用的 Agent 技能整理成可分发集合；具体每个 SKILL.md 的内容与安装细节尚未在给定材料中展开。</p>
+<p>github · mattpocock · 12月30日 22:30</p>
+<p><strong>「背景与机制」</strong> 相比把提示词和流程散落在各个项目里，这个仓库把作者个人 `.agents` 目录中的技能做成可安装、可编辑的项目文件，方便跨工具复用。安装命令为 `npx skills @latest add mattpocock/skills -a &lt;cursor/opencode/devin/windsurf/amp/pi&gt;`；安装器会询问要哪些技能，此时应包含 `setup-matt-pocock-skills`，装好后通过斜杠命令调用。</p>
+<p><strong>「实战上手建议」</strong> 想快速评估这套技能，先从 `code-review` 入手：仓库已提供 `skills/engineering/code-review`，它会以固定提交、分支、标签或 merge-base 为基准审查改动，并检查代码是否符合仓库文档化的编码规范。</p>
 <details><summary>参考链接</summary>
 <ul>
 <li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">GitHub - mattpocock / skills : Skills for Real Engineers . Straight from...</a></li>
 <li><a href="https://www.aihero.dev/skills" target="_blank" rel="noopener noreferrer">AI Skills for Real Engineers</a></li>
-<li><a href="https://explainx.ai/blog/matt-pocock-agent-skills-real-engineers" target="_blank" rel="noopener noreferrer">Matt Pocock &#x27;s agent skills for real engineers : TDD, | explainx.ai Blog</a></li>
+<li><a href="https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review" target="_blank" rel="noopener noreferrer">skills/skills/engineering/code-review at main · mattpocock/skills</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/code-review" target="_blank" rel="noopener noreferrer">code-review — mattpocock/skills</a></li>
 
 </ul>
 </details>
 
-<p><strong>标签</strong>: <code>#agent skills</code>, <code>#agent harness</code>, <code>#AI workflow</code>, <code>#open source</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652753303&amp;idx=3&amp;sn=5b38bd998cd96b80b7f1a36b55fbf227" target="_blank" rel="noopener noreferrer">英伟达 PhySpark：16B 模型固体力学追平 64B</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>英伟达联合哈佛、UT Austin 和 JHU 提出 PhySpark，用 Isaac Sim/PhysX 生成的受控仿真事件给视频世界模型做物理对齐后训练。训练时视频分支与三维分支共享骨干，模型同时预测画面和三维运动，并用轨迹/形状、能量/动量约束；标准推理只保留视频分支，不增加 3D 输入或推理计算。在 Physics-IQ 固体力学子集上，Cosmos 3 Nano（16B）从预训练 49.31、仅视频微调 52.77 提升到 58.24，追平 64B 的 Cosmos 3 Super（57.74）；RoboTwin 2.0 七项仿真任务平均成功率从 81.6%升至 89.9%。这仍是研究阶段结果，主要覆盖刚体与固体力学，目前未见公开代码或可复现流程，也尚无真实机器人验证。</p>
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#agent harness</code>, <code>#AI workflow</code>, <code>#open-source</code>, <code>#developer tooling</code></p></div></article><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener noreferrer">Impeccable：给编码代理的设计审查词汇表</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>pbakaus/impeccable 是一个面向编码代理的设计技能仓库，核心是把设计打磨拆成可调用的词汇和命令：用 polish、bolder 调整方向，用 critique、audit 做审查，目标是在交付前识别“AI slop”。它让代理在生成或修改界面时遵循同一套设计评审语言，而不是只靠泛化的“做得更好看”提示。当前可确认的是仓库定位、命令集和社区热度；具体规则、支持的工具范围与审查效果仍需以 README 和实际试用为准。</p>
+<p>github · pbakaus · 12月30日 22:30</p>
+<p><strong>「背景与机制」</strong> 它解决的是编码代理能写界面但缺少稳定设计判断的问题：把主观的“再精致一点”变成可复用的评审动作。仓库主要以 Rust 编写，公开入口显示可从项目根目录运行 `npx impeccable install`，将 skills 安装到所用编码工具中 [tool-2-1]。不过现有材料没有给出完整 README、支持矩阵或基准结果，因此它更像一套待验证的代理技能工作流，而非已被独立评测的设计系统。</p>
+<p><strong>「实战上手建议」</strong> 先在小型界面改动中试用 `polish`/`bolder` 驱动改版，再用 `critique`/`audit` 做交付前检查；重点确认审查输出是否具体到可执行修改，避免只得到泛泛的风格建议。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener noreferrer">pbakaus / impeccable : The design vocabulary for your coding agent .</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#coding agents</code>, <code>#design workflow</code>, <code>#AI slop detection</code></p></div></article><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652753303&amp;idx=3&amp;sn=5b38bd998cd96b80b7f1a36b55fbf227" target="_blank" rel="noopener noreferrer">英伟达 PhySpark：16B 世界模型固体力学追平 64B</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>英伟达联合哈佛、UT Austin 和 JHU 提出 PhySpark，对已预训练的视频世界模型做“物理后训练”：用 Isaac Sim/PhysX 生成的碰撞、滑动、下落、摆动和弹簧振动等受控仿真，同时提供视频、三维轨迹和物理参数。训练时视频分支与三维分支共享骨干，三维预测接受运动/形状及能量/动量监督；标准推理只保留视频分支，不增加三维输入或计算。结果上，16B Cosmos 3 Nano 在 Physics-IQ 固体力学子集从 49.31 提升到 58.24，追平 64B Cosmos 3 Super 的 57.74；基于它训练的机器人策略在 RoboTwin 2.0 七项仿真任务上平均成功率从 81.6% 升至 89.9%。</p>
 <p>rss · 新智元（公众号汇总） · 12月30日 06:19</p>
-<p><strong>「背景与机制」</strong> 此前视频世界模型的后训练多以视频生成为主，二维像素无法唯一确定速度、接触、质量等物理状态；PhySpark 把三维状态和物理参数作为额外监督信号，试图让生成画面符合运动与能量规律。arXiv v2 摘要确认其在三个视频骨干上相对仅视频微调最高提升 10.8%，并报告 16B Cosmos 3 Nano 在该基准追平 64B Cosmos 3 Super。</p>
-<p><strong>「实战上手建议」</strong> 若在做视频世界模型或机器人策略，可优先读论文与项目演示，借鉴“训练时共享 3D 分支、推理时只跑视频分支”的后训练结构，并用 Isaac Sim/PhysX 构造带 3D 轨迹、能量/动量标签的受控事件；有质量、摩擦、恢复系数等参数时，还可试参数条件化版本（固体力学 62.75 对标准版 58.24）。注意目前只验证刚体/固体力学与仿真任务，且未见公开代码或可复现流程，迁移到真实场景的成本不低。</p>
+<p><strong>「背景与机制」</strong> 现有视频世界模型主要从像素序列学习，二维投影难以直接约束接触、质量与真实运动状态。PhySpark 的定位是后训练框架：用类似物理学家“思想实验”的简化理想刚体事件补充物理理解，并采用共享生成骨干加物理监督，推理时无需 3D 分支（tool-1-1, tool-1-2, tool-1-3）。</p>
+<p><strong>「实战上手建议」</strong> 可直接借鉴的做法是：在已有视频生成模型上，用带 3D 轨迹和物理参数的受控刚体仿真做后训练，把轨迹/刚体距离保持以及能量、动量对齐作为辅助监督；部署仍只跑视频分支。若质量、摩擦、恢复系数等参数可得，可再加参数条件化，文中固体力学得分可到 62.75。需注意目前证据集中在刚体/固体力学与仿真机器人任务，真实复杂物理和真机环境尚未验证。</p>
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://arxiv.org/html/2612.08573" target="_blank" rel="noopener noreferrer">PhySpark : Physics -Aligned Post-Training for Video World Models</a></li>
-<li><a href="https://arxiv.org/abs/2612.08573" target="_blank" rel="noopener noreferrer">[ 2612 . 08573 ] PhySpark : Physics -Aligned Post-Training for Video...</a></li>
-<li><a href="https://www.alphaxiv.org/abs/2612.08573" target="_blank" rel="noopener noreferrer">PhySpark : Physics -Aligned Post-Training for Video World... | alphaXiv</a></li>
+<li><a href="https://arxiv.org/abs/2612.08573" target="_blank" rel="noopener noreferrer">[2612.08573] PhySpark: Physics-Aligned Post-Training for ...</a></li>
+<li><a href="https://arxiv.org/pdf/2612.08573" target="_blank" rel="noopener noreferrer">PhySpark: Physics-Aligned Post-Training for Video World Models</a></li>
+<li><a href="https://arxiv.org/html/2612.08573" target="_blank" rel="noopener noreferrer">PhySpark: Physics-Aligned Post-Training for Video World Models</a></li>
 
 </ul>
 </details>
 
-<p><strong>标签</strong>: <code>#frontier AI</code>, <code>#world models</code>, <code>#AI video</code>, <code>#physics simulation</code>, <code>#Nvidia Cosmos</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://x.com/swyx/status/2138042198377803999" target="_blank" rel="noopener noreferrer">swyx：实时智能是 AGI 充要条件，输入阻塞式压缩该淘汰</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>swyx 提出，AGI 的充要条件是人类水平的实时智能；他把 Codex、Claude Code 等编码代理中“输入阻塞式上下文压缩”称为反模式，认为它不应继续存在。作为替代方向，他点名 SkyDive、Thinky Interaction、Gemini Live 等实时交互产品，并称 bot/dot/duet 模式可以解决该问题，但尚无人把它作为主路径。该帖是观点性断言，没有给出可复现的实现步骤；其中实时产品是已展示或发布的方向性证据，不等于压缩问题已被工程验证解决。</p>
-<p>rss · X @swyx (AI Engineer / Harness 汇总) · 12月29日 22:39</p>
-<p><strong>「背景与机制」</strong> 争议的核心是编码代理的上下文压缩往往要暂停生成来处理上下文，而实时语音或桌面协作不允许这种停顿；swyx 批评的是 harness 的交互模型，不只是压缩算法。外部资料显示，OpenAI 的 Skydive 主打用自然语言实时操控电脑，Gemini Live 则提供双向流式会话与自动 contextWindowCompression、会话恢复等机制，可作为“实时优先”路线的产品参照。</p>
-<p><strong>「实战上手建议」</strong> 把“压缩不阻塞用户输入或实时会话”写成 harness 验收项：在 Codex/Claude Code 类代理里，压缩应能后台执行或至少可中断，避免主循环停下来等上下文整理；bot/dot/duet 可作为分工模式起点，但原文没有展开具体实现，需自行补设计。</p>
+<p><strong>标签</strong>: <code>#world models</code>, <code>#AI video</code>, <code>#physical AI</code>, <code>#frontier AI</code>, <code>#NVIDIA</code></p></div></article><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://x.com/dotey/status/2138193486511780192" target="_blank" rel="noopener noreferrer">开源书籍翻译 Skill：并行翻完整本并双语对照</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>宝玉推荐了 @0xdeusyu 的开源书籍翻译 Skill（translate-book），支持 EPUB、MOBI、PDF、DOCX 和 Markdown 等输入，可把整本书拆成几十到上百个小块，抽样统计词频并生成全书共享术语表，再派多个子代理并行翻译。每个子代理只接收自己的文本块、相关术语和前后邻近段落，译完单独存档；合并前用脚本逐块核对原稿与译稿是否一一对应。输出为可逐段对照的双语离线网页，也能打包成电子书、Word 或 PDF。项目还包含漫画翻译流程：用 Pillow 识别气泡文字与坐标，再用 HTML+CSS 覆盖译文。</p>
+<p>rss · X @dotey (宝玉 / AI 汇总与工作流) · 12月30日 08:40</p>
+<p><strong>「背景与机制」</strong> translate-book 以 Agent Skill 与 CLI 工具包的形式开源，可导入 EPUB、MOBI、AZW3、PDF、DOCX、TXT、Markdown 等格式，并导出逐段对照的双语 HTML 或 EPUB、Word、PDF（tool-2-1）。它把“先转成 Markdown 分块，再交给并行子代理翻译，最后合并导出”固化成可复用流程，而不是依赖一次性提示词（tool-2-2）。</p>
+<p><strong>「实战上手建议」</strong> 可直接试用 github.com/deusyu/translate-book；运行前需准备 Python 3.9+、Pandoc 和 Calibre（Windows 需通过 WSL 运行）。遇到扫描版或公式、表格密集的 PDF，建议先用 OCR 或 MinerU、Marker 这类版面解析工具转成 Markdown 再翻译。</p>
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://www.youtube.com/watch?v=suIHOhNhgao" target="_blank" rel="noopener noreferrer">Introducing Skydive in ChatGPT: Use your computer at the ... OpenAI Skydive&#x27;s 5 Wildest Live Demos: 2048 to Premiere by ... GitHub - MiG-NJU/MiniSkydive: MiniSkydive: Exploring Open ... GitHub - elreco/opendive: Open source alternative to OpenAI ... 【双语】OpenAI重磅发布Skydive！语音实时操控电脑快50倍，2048狂飙+...</a></li>
+<li><a href="https://github.com/deusyu/translate-book" target="_blank" rel="noopener noreferrer">GitHub - deusyu/translate-book: Open-source Agent Skill and ...</a></li>
+<li><a href="https://www.skills.sh/deusyu/translate-book/translate-book" target="_blank" rel="noopener noreferrer">translate-book — deusyu/translate-book - skills.sh</a></li>
 
 </ul>
 </details>
 
-<p><strong>标签</strong>: <code>#agent harness</code>, <code>#context compaction</code>, <code>#Claude Code</code>, <code>#realtime AI</code>, <code>#frontier AI</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://telegram.me/zaihuapd/46102" target="_blank" rel="noopener noreferrer">字节拟春节前后推出 Seedance 3.0，生成编辑合一</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>据《晚点 LatePost》报道，字节跳动计划在 2027 年春节前后推出视频生成模型 Seedance 3.0，参数规模更大，并强化 Agent 功能；其设想是把生成与编辑合一，让用户先用简短指令生成视频，再通过对话逐处修改。该消息属于发布前报道，尚无技术细节、定价或可用入口。报道还称，Seedance 年化经常性收入在下半年一度接近 45 亿美元后回落，国内漫剧公司减产影响营收、海外收入占比已过半，但火山引擎相关负责人称该数据不实。</p>
-<p>telegram · zaihuapd · 12月30日 09:39</p>
-<p><strong>「背景与机制」</strong> 《晚点 LatePost》称 Seedance 的 ARR 在下半年一度接近 45 亿美元、约为 6 月的两倍多，随后回落；火山引擎相关负责人否认该数据。外部报道还称，字节当前更侧重提升模型能力以保持领先，而非打价格战，并计划在 2027 年春节前后推出参数规模空前的 3.0。</p>
-<p><strong>「实战上手建议」</strong> 视频团队可先按“短指令生成初稿→对话式逐处修改→人工审片”拆分工作流，并保留现有模型作为回退；但 3.0 尚未发布，暂不宜依据参数规模或收入传闻做采购与产能承诺。</p>
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.techflowpost.com/en-US/newsletter/151723/bytedance-seedance-revenue-growth-slowdown-3-0-planned-for-2027-chinese-new-year" target="_blank" rel="noopener noreferrer">ByteDance Seedance revenue growth slows, version 3.0 slated ...</a></li>
-<li><a href="https://news.10jqka.com.cn/20261230/c683423982.shtml" target="_blank" rel="noopener noreferrer">字节跳动Seedance收入增长放缓，拟2027年春节前后推出Seedance 3.0</a></li>
-
-</ul>
-</details>
-
-<p><strong>标签</strong>: <code>#AI video</code>, <code>#Seedance</code>, <code>#frontier AI</code>, <code>#agentic video editing</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://telegram.me/zaihuapd/46103" target="_blank" rel="noopener noreferrer">Qwen-Image-3.5 发布：多轮编辑与原生 RGBA 输出</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>12 月 30 日，Qwen 发布图像生成与编辑模型 Qwen-Image-3.5，支持文生图、图生图和多轮编辑。官方称其经过 100 轮以上编辑仍保持像素级一致，可参考最多 10 张图片，原生输出 RGBA 透明图像，并支持数十种语言渲染。价格按张计：输入每张 0.008 美元，1K 与 2K 同价；输出 1K 每张 0.012 美元，2K 每张 0.024 美元。</p>
-<p>telegram · zaihuapd · 12月30日 09:56</p>
-<p><strong>「背景与机制」</strong> 据 QwenCloud 模型页，它把文生图、图生图和编辑统一到同一模型 [tool-2-1]；第三方介绍称其基于 Qwen Image 3.0 Pro，增加连续编辑模式、最多 10 张参考图和原生透明输出 [tool-2-2]，并能在 100 轮以上编辑中保持未编辑区域一致 [tool-2-3]。</p>
-<p><strong>「实战上手建议」</strong> 做角色或分镜一致性工作流时，可先用最多 10 张参考图跑多轮编辑小样，重点验证长轮次后未编辑区域的漂移，并按 1K 输出 0.012 美元/张、2K 0.024 美元/张估算成本；这些能力目前仍是厂商口径，本条公告未附独立基准或复现步骤，暂不宜直接替换生产管线。</p>
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.qwencloud.com/models/qwen-image-3.5?region=ap-southeast-1" target="_blank" rel="noopener noreferrer">Qwen - Image - 3 . 5 - QwenCloud</a></li>
-<li><a href="https://nanobanana.io/models/qwen-image-3-5" target="_blank" rel="noopener noreferrer">Qwen Image 3 . 5 AI Image Generator &amp; Editor | Nano Banana</a></li>
-<li><a href="https://theresanaiforthat.com/model/qwen-image-3-5/" target="_blank" rel="noopener noreferrer">Qwen Image 3 . 5 | AI Model | There&#x27;s An AI For That</a></li>
-
-</ul>
-</details>
-
-<p><strong>标签</strong>: <code>#frontier AI</code>, <code>#Qwen</code>, <code>#image generation</code>, <code>#AI image editing</code>, <code>#model release</code></p></div></article></div></section>
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#AI workflow</code>, <code>#parallel agents</code>, <code>#context engineering</code>, <code>#open source</code></p></div></article></div></section>
   <footer class="footer">
     Generated by Horizon · 2026-12-30
   </footer>
