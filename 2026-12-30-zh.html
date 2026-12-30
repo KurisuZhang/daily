@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Horizon 每日速递 - 2026-12-30 · Horizon 每日情报</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --text: #14171f;
+  --text-muted: #5b6475;
+  --border: #e4e7ee;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --score-high-bg: #dcfce7;
+  --score-high-fg: #15803d;
+  --score-good-bg: #dbeafe;
+  --score-good-fg: #1d4ed8;
+  --score-mid-bg: #f1f5f9;
+  --score-mid-fg: #475569;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #21262d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent-soft: rgba(88, 166, 255, 0.14);
+    --score-high-bg: rgba(34, 197, 94, 0.18);
+    --score-high-fg: #4ade80;
+    --score-good-bg: rgba(59, 130, 246, 0.18);
+    --score-good-fg: #60a5fa;
+    --score-mid-bg: #21262d;
+    --score-mid-fg: #9ca3af;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --border: #30363d;
+  --accent: #58a6ff;
+  --accent-soft: rgba(88, 166, 255, 0.14);
+  --score-high-bg: rgba(34, 197, 94, 0.18);
+  --score-high-fg: #4ade80;
+  --score-good-bg: rgba(59, 130, 246, 0.18);
+  --score-good-fg: #60a5fa;
+  --score-mid-bg: #21262d;
+  --score-mid-fg: #9ca3af;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.68;
+  font-size: 15.5px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 16px 10px;
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.archive-select {
+  appearance: none;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.theme-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 9px;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.pills::-webkit-scrollbar { display: none; }
+.pill {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill span {
+  opacity: 0.75;
+  margin-left: 3px;
+  font-size: 12px;
+}
+.pill.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 18px 14px 64px;
+}
+.hero {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.35;
+}
+.hero p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+.section-group {
+  margin-bottom: 26px;
+}
+.section-group.hidden {
+  display: none;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4px 12px;
+}
+.section-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.section-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.card-title h3 {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.card-title h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+.card-title h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.score-badge {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-top: 2px;
+}
+.score-high { background: var(--score-high-bg); color: var(--score-high-fg); }
+.score-good { background: var(--score-good-bg); color: var(--score-good-fg); }
+.score-mid  { background: var(--score-mid-bg);  color: var(--score-mid-fg);  }
+.card-body p {
+  margin: 0 0 10px;
+  word-break: break-word;
+}
+.card-body p:last-child {
+  margin-bottom: 0;
+}
+.card-body a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.card-body a:hover {
+  text-decoration: underline;
+}
+.card-body code {
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.card-body details {
+  margin: 10px 0;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+}
+.card-body summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+  user-select: none;
+}
+.card-body details ul {
+  margin: 8px 0 2px;
+  padding-left: 18px;
+}
+.card-body details li {
+  margin-bottom: 4px;
+}
+.empty-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  color: var(--text-muted);
+}
+.footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: 16px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.top-btn.show { display: flex; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <a class="brand" href="index.html">🌅 Horizon 每日情报</a>
+      <div class="controls">
+        <select id="archiveSelect" class="archive-select" aria-label="历史归档">
+          <option value="2026-12-30-zh.html" selected>2026-12-30 (11条)</option>
+        </select>
+        <button id="themeBtn" class="theme-btn" type="button" title="切换深浅主题">🌓</button>
+      </div>
+    </div>
+    <div class="pills" id="filterPills">
+      <button class="pill active" data-filter="all">全部 <span>11</span></button><button class="pill" data-filter="sec-0">AI Infra、算子与推理优化 <span>3</span></button><button class="pill" data-filter="sec-1">AI 高效实践、Harness、视频与前沿热点 <span>8</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <h1>Horizon 每日速递 - 2026-12-30</h1>
+    <p>从 145 条内容中筛选出 11 条重要资讯。</p>
+  </div>
+  <section class="section-group" data-section="sec-0"><div class="section-header"><h2>AI Infra、算子与推理优化</h2><span class="section-count">3 条</span></div><div class="cards"><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/LMCache/LMCache/releases/tag/v0.6.0" target="_blank" rel="noopener noreferrer">LMCache v0.6.0：gRPC-only 传输与直连存储扩展</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>LMCache v0.6.0 是面向 vLLM/SGLang 的 KV Cache 卸载与复用层更新，核心变化是将多进程（MP）传输改为 gRPC-only（移除 ZMQ 客户端/服务端，`--transport zmq` 不再接受），并为未满 chunk 增加独立 L1、扩展 SPDK/NVMe-oF/NDS/cuFile/OpenDS 等直连存储路径，同时补充 Intel XPU、Ascend 与 Apple Silicon 支持。它主要针对 KV Cache 容量与 HBM 卸载、跨进程/跨节点传输以及异构存储 I/O 路径，而不是单个 GPU kernel。发布说明没有给出 TTFT、TPOT、吞吐、带宽或命中率的实测数据，因此这些改动的性能收益尚未验证，可确认的是功能、兼容性与正确性变更。</p>
+<p>github · travisVux · 12月30日 01:59</p>
+<p><strong>「技术方案与数据」</strong> 传输层：v0.6.0 将 gRPC 设为唯一 MP transport，删除 ZMQ client/server，`--transport zmq` 不再被接受；已有 `tcp://` URL 仍可用，但会解析到 gRPC，因此 ZMQ 客户端与服务端必须一起升级。这是破坏性迁移，发布说明未给出 gRPC 相对 ZMQ 的延迟或吞吐对比。</p>
+<p>未满 chunk 的 L1：新增 `--unfull-chunk-l1-size-gb`，默认值为 `0`，此时服务端不存储任何 unfull chunk；使用 `save_unfull_chunk` 的部署必须显式调大。该路径现在兼容 EAGLE/MTP 推测解码并直接拷贝，同时把 unfull-chunk tail 排除在 L2 之外，并用 lookup 自身 token 计算 chunk hash，避免错误复用。</p>
+<p>直连存储与 I/O：新增 OpenDS、Ascend NPU-Direct-Storage（NDS）和 Intel XPU cuFile 的 L1 后端；SPDK raw-block 引擎支持 zero-copy DMA；Mooncake 可写入 NVMe-oF SSD pool。配套改动包括 native 3FS（`usrbio`）L2 eviction、`fs_native` 的 `O_DIRECT` 对齐校验、NVMe DMA context 中 aligned GDS transfer 重叠、对大 pinned pool 的 native host registration 分块，以及在 preopen CUDA IPC mapping 时释放 GIL。</p>
+<p>硬件与框架集成：Intel XPU 增加 LMCache-driven mode 和 object group transfer，并允许 `--l1-mlock`；Ascend MP native core 移入 LMCache；发布 Apple Silicon CPU wheel；ROCm event backend 增加可选 host event wait。SGLang MP 侧支持 packed token prefixes，将 load/store readiness 检查合并为一次 reduction，并恢复缺失的 worker registration；同时等待所有 TP/PP rank 注册 KV cache、按 lookup leader 的 instance ID 路由 KV layout、跳过 GPU 已覆盖前缀的 LMCache lookup，并注册 QSA indexer 与 quantized MHA scale buffer。vLLM 侧支持 pipeline-wide KV cache groups、在 step 之间轮询已完成传输、校验 request offload limit 与 shard geometry，并在推测解码的 lazy offload 中扣住 lookahead token。</p>
+<p>正确性修复集中在 KV layout 路由、TP/PP rank 注册、跨 TP rank 的 sliding-window MLA 去重、Mamba detached checkpoint 的全 chunk 边界存储与 boundary-state block 释放，以及 GDR/NIXL/Mooncake 的并发与生命周期竞态（P2P lookup 地址保留、按 object group/KV rank 行服务、NIXL pool slot 泄漏、Mooncake TE multi-buffer batch completion race）。性能条目包括跳过无响应 P2P peer、FS adapter 单 executor job 批量存储、移除 inline KV transfer 额外拷贝、每 batch 只检查一次 key identity、避免 ARC victim selection 全表快照等；Python DRAM prefetch hit probe 批处理先合并后回滚，本版本未启用。发布说明未提供 GPU 型号、batch/sequence 条件、精度设置或任何基线数据。</p>
+<p><strong>「工程启示」</strong> 若使用 ZMQ 或 `save_unfull_chunk`，升级前必须同步改造传输并显式设置 `--unfull-chunk-l1-size-gb&gt;0`；直连存储路径还需验证 `O_DIRECT`/对齐、zero-copy DMA 与目标硬件后端是否匹配。由于没有公开的 TTFT/TPOT/吞吐数据，生产部署应先在自己的模型、序列长度和存储栈上做 A/B，并回归命中率、带宽与正确性。</p>
+<p><strong>标签</strong>: <code>#KV cache</code>, <code>#LMCache</code>, <code>#LLM inference</code>, <code>#SGLang</code>, <code>#vLLM</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta46" target="_blank" rel="noopener noreferrer">FlashAttention FA4 beta46：SM120 大 head_dim 与 GQA MLA 解码支持</a> </h3></div><span class="score-badge score-mid">★ 6.0</span></div><div class="card-body"><p>FlashAttention 发布 fa4-v4.0.0.beta46，继续完善基于 CuTe 的 SM90 与 SM120/SM121 注意力 kernel：SM90 前向跳过冗余 V 描述符更新，SM120/SM121 新增 head_dim=512 前向及 (128,512) GQA MLA 解码路径。该版本还接入 QuACK 的 mixed const_expr if 重写，并将自动 SplitKV 的部分输出 scratch 上限设为 2 GiB，主要针对大 head_dim 注意力、MLA 解码的 kernel 覆盖与临时显存占用。发布说明未给出任何基准测试、基线、序列/批大小或精度条件，因此性能收益与生产可用性尚未验证。</p>
+<p>github · github-actions[bot] · 12月30日 08:11</p>
+<p><strong>「技术方案与数据」</strong> 本次变更集中在 CuTe 后端。SM90 的 local forward 通过跳过重复的 V descriptor 更新，减少前向流水线中的描述符维护开销；SM120/SM121 则把前向支持扩展到 head_dim=512，并增加 (128,512) 的 GQA MLA decode 形状，覆盖此前缺失的大头维注意力与分组查询 MLA 解码。CuTe 路径还选择启用 QuACK 的 mixed const_expr if 重写，按 PR 标题属于编译期条件分支/代码生成层面的改动；SplitKV 自动 partial-output scratch 被限制在 2 GiB，以约束 split-KV 场景的临时显存。发布说明没有披露 tile 大小、warp specialization、TMA/WGMMA 流水、量化精度、吞吐或延迟数据，也没有说明 2 GiB 上限触发后的回退策略，实际影响需在目标 GPU 与负载上复测。</p>
+<p><strong>「工程启示」</strong> 最直接的受益者是 SM120/SM121 上需要 head_dim=512 前向或 (128,512) GQA MLA 解码的负载，以及受 SplitKV 临时显存峰值困扰的部署；SM90 用户则只获得描述符更新开销的潜在下降。由于这是 beta 版本且没有公开 benchmark，上线前应先在目标 GPU、实际 batch/序列和精度配置下验证吞吐、数值正确性及 scratch 上限行为。</p>
+<p><strong>标签</strong>: <code>#FlashAttention</code>, <code>#CuTe</code>, <code>#CUDA kernel</code>, <code>#MLA decode</code>, <code>#SplitKV</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu" target="_blank" rel="noopener noreferrer">vLLM-Omni 推出 Cloud TPU v7x 扩散模型后端</a> </h3></div><span class="score-badge score-mid">★ 6.0</span></div><div class="card-body"><p>Google 与 Inferact 发布 vLLM-Omni 的 Cloud TPU 后端 vllm-omni-torchtpu 0.34.0，面向 TPU v7x（Ironwood）上的 FLUX、Qwen-Image、Wan 和 LTX-2 扩散模型图像/视频生成推理服务。该版本以 Pallas flash attention、Wan 的融合 QK-norm/RoPE 内核、可选 torch.compile，以及 TP/CFG/Ulysses/ring 并行支持单机最多 8 颗 TPU v7x，属于功能与模型覆盖层面的发布。官方未公布 TFLOPS、带宽、延迟、吞吐或显存数据，因此没有可验证的加速比；仅说明 PR CI 与 nightly 输出对齐 diffusers 参考结果。</p>
+<p>rss · vLLM Official Blog · 12月30日 00:00</p>
+<p><strong>「技术方案与数据」</strong> 该后端是 vLLM-Omni 的 out-of-tree platform plugin，位于 vllm-torchtpu-core 之上，由后者提供 vLLM 的 TPU 平台能力；安装后 vLLM-Omni 自动检测插件。vLLM-Omni 的 diffusion engine、workers、model runner、schedulers 和 OpenAI 兼容 API server 均无需修改即可运行，插件只补齐 TPU 侧的 attention、Pallas 内核与分布式初始化。</p>
+<p>内核与编译：Pallas flash attention 是默认 diffusion attention 后端，PyTorch SDPA 作为 fallback；Wan 使用融合 QK-norm 与 RoPE 的 Pallas 内核。模型默认 eager 执行，FLUX、Qwen-Image、Wan 的 transformer 可通过设置 VLLM_OMNI_COMPILE 启用 torch.compile；LTX-2 的编译支持仍在路线图中。由于 TPU 会在每个新的分辨率、帧数或步数上首次编译模型，官方建议先发一个 warm-up 请求再测延迟。</p>
+<p>并行方式：单机最多 8 颗 TPU v7x，暂不支持多主机。--tensor-parallel-size 切分模型权重；--cfg-parallel-size 将 classifier-free guidance 的条件与无条件分支分开；--ulysses-degree 做序列并行并在设备间交换 attention heads；--ring-degree 做 ring attention，在设备环上传递 key/value 块。示例以 v7x-8 主机通过 CFG 与 Ulysses 并行服务 Wan2.2 image-to-video。</p>
+<p>模型覆盖：PR CI 验证 FLUX.1 schnell、Qwen-Image-Edit、Wan 2.1 T2V 1.3B；nightly 额外覆盖 FLUX.1 dev、FLUX.2 klein 4B、Qwen-Image、Qwen-Image-Edit-2511、Wan 2.1 T2V 14B、LTX-2，以及 Wan 2.1 I2V 480P/720P、VACE 1.3B、Wan 2.2 I2V A14B、TI2V 5B。测试在 TPU v7x 上跑 PR CI 与 nightly 单芯片/多芯片任务，输出与 diffusers 参考结果比对。</p>
+<p>部署约束：需要 Python 3.12；vllm-torchtpu 与 vllm-omni-torchtpu 必须同版本，并针对同一 vLLM release 构建，因为二者都在运行时 patch vLLM；使用 PyTorch CPU index 避免 CUDA wheels 进入 TPU 主机。后续路线包括多主机 serving、TPU v6e 的 diffusion recipes、LTX-2 的 torch.compile、shape bucketing、经质量检查后的 TeaCache/Cache-DiT 缓存、FP8 支持，以及语音模型和 MiniMax-H3、HunyuanVideo 1.5 等模型。此次发布未给出任何性能基准或精度数据。</p>
+<p><strong>「工程启示」</strong> 对希望在单机 TPU v7x 上用 vLLM-Omni 统一栈服务 FLUX、Qwen-Image、Wan、LTX-2 的团队，这个后端提供了可试用的路径，但当前更像功能落地而非性能已验证的生产方案。上线前应重点验证目标分辨率/帧数/步数下的首次编译与预热成本、与 diffusers 的数值一致性，以及多主机、FP8 和缓存等尚未支持的能力。</p>
+<p><strong>标签</strong>: <code>#vLLM</code>, <code>#TPU</code>, <code>#Pallas kernels</code>, <code>#diffusion serving</code>, <code>#parallelism</code></p></div></article></div></section>
+<section class="section-group" data-section="sec-1"><div class="section-header"><h2>AI 高效实践、Harness、视频与前沿热点</h2><span class="section-count">8 条</span></div><div class="cards"><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">Agent Sprite Forge：提示词生成 2D 游戏资产与可玩小游戏</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>0x0funky/agent-sprite-forge 是一个登上 GitHub 日榜的 Agent Skills 仓库，可将提示词转成 2D 游戏角色、动作、地图，并进一步生成可在浏览器直接游玩的完整小游戏。仓库以 Python 为主，收录时约有 14,590 星、单日新增 2,252 星；但现有材料只提供了能力描述和热度，尚未给出生成质量、运行依赖、成本或可复现性细节。</p>
+<p>github · 0x0funky · 12月30日 18:27</p>
+<p><strong>「背景与机制」</strong> 它把 2D 角色、动作、地图乃至可玩小游戏的生成封装为可复用的 Agent Skills，重点是在现有代理中加装一套资产生成工作流。仓库标签覆盖 Claude Code、Codex、Gemini、Grok 等环境，并配有 playable-games 文档，定位更接近跨代理的技能包，而非单一绘图工具。</p>
+<p><strong>「实战上手建议」</strong> 想验证的话，先用一个最小需求（例如单角色、一张地图、一个浏览器小游戏）跑通仓库流程，检查角色动作是否连贯、地图是否可用，再决定是否接入自己的代理工作流；现有材料没有给出生成质量、依赖和成本数据，别把热度当作生产可用性的证明。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">GitHub - 0 x 0 funky / agent - sprite - forge : Agent skills that turn...</a></li>
+<li><a href="https://github.com/0x0funky/agent-sprite-forge/blob/main/docs/playable-games.md" target="_blank" rel="noopener noreferrer">agent - sprite - forge /docs/playable- games .md at main...</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#AI game generation</code>, <code>#browser games</code>, <code>#GitHub trending</code>, <code>#agent workflows</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers：技能驱动的智能体开发方法论</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>obra/superpowers 是一个以可复用技能形式分发的智能体技能框架与软件开发方法论，当前以 Shell 项目登上 GitHub 日榜。现有条目只给出 345,995 星标和单日新增 584 星等趋势元数据，没有 SKILL.md 内容、安装步骤或工作流示例。因而目前能确认的是其作为技能/方法论层的关注度，尚不能据此验证完整实现或复现效果。</p>
+<p>github · obra · 12月30日 18:27</p>
+<p><strong>「背景与机制」</strong> 项目页将其描述为一套完整的软件开发方法论，建立在可组合技能和初始指令之上，并确保智能体实际调用这些技能（tool-2-1）。第三方介绍称它以 Markdown 文件夹形式作为 Claude Code 插件分发，并可跨 Claude Code、Cursor、OpenAI Codex、GitHub Copilot CLI、Gemini 等宿主使用（tool-2-2）。这使它更像可移植的技能层，而不是只绑定某个宿主的单次提示词。</p>
+<p><strong>「实战上手建议」</strong> 先审查其可复用技能的组织方式与适用边界，再在 Claude Code 等宿主中小范围试用；当前只有趋势元数据，缺少安装步骤和效果证据，不宜直接用于生产。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">GitHub - obra / superpowers : An agentic skills framework &amp; software...</a></li>
+<li><a href="https://blog.marcnuri.com/superpowers-claude-code-skills-framework" target="_blank" rel="noopener noreferrer">Superpowers : The Claude Code Skills Framework ... - Marc Nuri</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#SKILL.md</code>, <code>#agent harness</code>, <code>#Claude Code</code>, <code>#open-source</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://x.com/dotey/status/2138193486511780192" target="_blank" rel="noopener noreferrer">translate-book：整本书并行翻译的 Agent Skill</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>宝玉推荐的 translate-book 是一个开源 Agent Skill，可把 EPUB、MOBI、PDF、DOCX 或 Markdown 整本书拆成大量文本块，先抽样生成共享术语表并统计词频，再派多个子代理并行翻译，合并前用脚本逐块核对原文与译文是否对齐。它最终输出逐段对照的双语离线网页，也能打包为电子书、Word 或 PDF。项目还提供漫画翻译模式：用 OCR 和 Pillow 提取气泡文字及坐标，再用 HTML/CSS 将译文覆盖回原图。</p>
+<p>rss · X @dotey (宝玉 / AI 汇总与工作流) · 12月30日 08:40</p>
+<p><strong>「背景与机制」</strong> 整本书翻译的难点不只是上下文长度，还在于跨章节术语一致性和长任务的分批处理；translate-book 用“拆块 + 共享术语表 + 并行子代理 + 合并前校验”的流程来处理。它被描述为面向 Claude Code、Codex、Cursor、OpenClaw 等 Agent Skills 兼容客户端的技能，项目说明提到拆块后由 8 个并行子代理翻译、校验并合并。</p>
+<p><strong>「实战上手建议」</strong> 想直接试用，可先装好 Python 3.9+、Pandoc 和 Calibre（Windows 需通过 WSL 运行），再按仓库说明调用该 Skill；遇到扫描版或公式、表格密集的 PDF，先用 MinerU 或 Marker 做版面解析并转成 Markdown 再翻译。漫画模式采用 OCR 坐标加 HTML/CSS 文字覆盖，成本低于整图翻译，但版式还原效果需要按实际漫画验收。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/deusyu/translate-book" target="_blank" rel="noopener noreferrer">GitHub - deusyu / translate - book : An Agent Skill for Claude Code...</a></li>
+<li><a href="https://github.day/resources/translate-book" target="_blank" rel="noopener noreferrer">translate - book : Agent skill for Codex, Claude Code · StarDay</a></li>
+<li><a href="https://botmarket.bot/skill/github-deusyu-translate-book" target="_blank" rel="noopener noreferrer">translate - book — BotMarket</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#AI workflow</code>, <code>#parallel agents</code>, <code>#translation</code>, <code>#open source</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills：真实工程 Agent 技能库</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>mattpocock/skills 是一个登上 GitHub 日榜的仓库，把作者 `.agents` 目录中的 agent skills 集中公开，定位为面向真实工程实践的技能集合，当前以 Shell 为主。它本身不是新模型或 harness，而是可被 agent 复用的技能/工作流集合；仓库今日新增 1,703 stars，总 stars 为 362,122。由于现有元数据没有列出具体技能清单或实现细节，实际可复用性仍需进入仓库核验。</p>
+<p>github · mattpocock · 12月30日 18:27</p>
+<p><strong>「背景与机制」</strong> 安装入口是 `npx skills @latest add mattpocock/skills`：安装器可指定 Cursor、OpenCode、Devin、Windsurf、Amp、Pi 等 agent，省略 `-a` 则交互选择，并提示纳入 `setup-matt-pocock-skills`；更新时运行 `npx skills @latest update` 后重新 add 以获取新技能 [tool-1-1]。作者站点把它描述为面向不愿放弃工程标准的工程师的实用技能系统，安装后通过 slash command 调用 [tool-1-2]；第三方介绍称其覆盖 TDD 等真实工程工作流，并称其为 agent 生态中曝光度最高的技能集合之一 [tool-1-3]。</p>
+<p><strong>「实战上手建议」</strong> 先进入仓库核对 `.agents` 目录中的具体技能与 Shell 脚本依赖，挑一个与当前 agent harness 兼容的技能小范围试用，再决定是否批量引入；仅凭当前元数据无法判断技能质量、维护活跃度或跨 agent 行为差异。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">GitHub - mattpocock / skills : Skills for Real Engineers . Straight from...</a></li>
+<li><a href="https://www.aihero.dev/skills" target="_blank" rel="noopener noreferrer">AI Skills for Real Engineers</a></li>
+<li><a href="https://explainx.ai/blog/matt-pocock-agent-skills-real-engineers" target="_blank" rel="noopener noreferrer">Matt Pocock &#x27;s agent skills for real engineers : TDD, | explainx.ai Blog</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#agent harness</code>, <code>#AI workflow</code>, <code>#open source</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652753303&amp;idx=3&amp;sn=5b38bd998cd96b80b7f1a36b55fbf227" target="_blank" rel="noopener noreferrer">英伟达 PhySpark：16B 模型固体力学追平 64B</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>英伟达联合哈佛、UT Austin 和 JHU 提出 PhySpark，用 Isaac Sim/PhysX 生成的受控仿真事件给视频世界模型做物理对齐后训练。训练时视频分支与三维分支共享骨干，模型同时预测画面和三维运动，并用轨迹/形状、能量/动量约束；标准推理只保留视频分支，不增加 3D 输入或推理计算。在 Physics-IQ 固体力学子集上，Cosmos 3 Nano（16B）从预训练 49.31、仅视频微调 52.77 提升到 58.24，追平 64B 的 Cosmos 3 Super（57.74）；RoboTwin 2.0 七项仿真任务平均成功率从 81.6%升至 89.9%。这仍是研究阶段结果，主要覆盖刚体与固体力学，目前未见公开代码或可复现流程，也尚无真实机器人验证。</p>
+<p>rss · 新智元（公众号汇总） · 12月30日 06:19</p>
+<p><strong>「背景与机制」</strong> 此前视频世界模型的后训练多以视频生成为主，二维像素无法唯一确定速度、接触、质量等物理状态；PhySpark 把三维状态和物理参数作为额外监督信号，试图让生成画面符合运动与能量规律。arXiv v2 摘要确认其在三个视频骨干上相对仅视频微调最高提升 10.8%，并报告 16B Cosmos 3 Nano 在该基准追平 64B Cosmos 3 Super。</p>
+<p><strong>「实战上手建议」</strong> 若在做视频世界模型或机器人策略，可优先读论文与项目演示，借鉴“训练时共享 3D 分支、推理时只跑视频分支”的后训练结构，并用 Isaac Sim/PhysX 构造带 3D 轨迹、能量/动量标签的受控事件；有质量、摩擦、恢复系数等参数时，还可试参数条件化版本（固体力学 62.75 对标准版 58.24）。注意目前只验证刚体/固体力学与仿真任务，且未见公开代码或可复现流程，迁移到真实场景的成本不低。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://arxiv.org/html/2612.08573" target="_blank" rel="noopener noreferrer">PhySpark : Physics -Aligned Post-Training for Video World Models</a></li>
+<li><a href="https://arxiv.org/abs/2612.08573" target="_blank" rel="noopener noreferrer">[ 2612 . 08573 ] PhySpark : Physics -Aligned Post-Training for Video...</a></li>
+<li><a href="https://www.alphaxiv.org/abs/2612.08573" target="_blank" rel="noopener noreferrer">PhySpark : Physics -Aligned Post-Training for Video World... | alphaXiv</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#frontier AI</code>, <code>#world models</code>, <code>#AI video</code>, <code>#physics simulation</code>, <code>#Nvidia Cosmos</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://x.com/swyx/status/2138042198377803999" target="_blank" rel="noopener noreferrer">swyx：实时智能是 AGI 充要条件，输入阻塞式压缩该淘汰</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>swyx 提出，AGI 的充要条件是人类水平的实时智能；他把 Codex、Claude Code 等编码代理中“输入阻塞式上下文压缩”称为反模式，认为它不应继续存在。作为替代方向，他点名 SkyDive、Thinky Interaction、Gemini Live 等实时交互产品，并称 bot/dot/duet 模式可以解决该问题，但尚无人把它作为主路径。该帖是观点性断言，没有给出可复现的实现步骤；其中实时产品是已展示或发布的方向性证据，不等于压缩问题已被工程验证解决。</p>
+<p>rss · X @swyx (AI Engineer / Harness 汇总) · 12月29日 22:39</p>
+<p><strong>「背景与机制」</strong> 争议的核心是编码代理的上下文压缩往往要暂停生成来处理上下文，而实时语音或桌面协作不允许这种停顿；swyx 批评的是 harness 的交互模型，不只是压缩算法。外部资料显示，OpenAI 的 Skydive 主打用自然语言实时操控电脑，Gemini Live 则提供双向流式会话与自动 contextWindowCompression、会话恢复等机制，可作为“实时优先”路线的产品参照。</p>
+<p><strong>「实战上手建议」</strong> 把“压缩不阻塞用户输入或实时会话”写成 harness 验收项：在 Codex/Claude Code 类代理里，压缩应能后台执行或至少可中断，避免主循环停下来等上下文整理；bot/dot/duet 可作为分工模式起点，但原文没有展开具体实现，需自行补设计。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=suIHOhNhgao" target="_blank" rel="noopener noreferrer">Introducing Skydive in ChatGPT: Use your computer at the ... OpenAI Skydive&#x27;s 5 Wildest Live Demos: 2048 to Premiere by ... GitHub - MiG-NJU/MiniSkydive: MiniSkydive: Exploring Open ... GitHub - elreco/opendive: Open source alternative to OpenAI ... 【双语】OpenAI重磅发布Skydive！语音实时操控电脑快50倍，2048狂飙+...</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent harness</code>, <code>#context compaction</code>, <code>#Claude Code</code>, <code>#realtime AI</code>, <code>#frontier AI</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://telegram.me/zaihuapd/46102" target="_blank" rel="noopener noreferrer">字节拟春节前后推出 Seedance 3.0，生成编辑合一</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>据《晚点 LatePost》报道，字节跳动计划在 2027 年春节前后推出视频生成模型 Seedance 3.0，参数规模更大，并强化 Agent 功能；其设想是把生成与编辑合一，让用户先用简短指令生成视频，再通过对话逐处修改。该消息属于发布前报道，尚无技术细节、定价或可用入口。报道还称，Seedance 年化经常性收入在下半年一度接近 45 亿美元后回落，国内漫剧公司减产影响营收、海外收入占比已过半，但火山引擎相关负责人称该数据不实。</p>
+<p>telegram · zaihuapd · 12月30日 09:39</p>
+<p><strong>「背景与机制」</strong> 《晚点 LatePost》称 Seedance 的 ARR 在下半年一度接近 45 亿美元、约为 6 月的两倍多，随后回落；火山引擎相关负责人否认该数据。外部报道还称，字节当前更侧重提升模型能力以保持领先，而非打价格战，并计划在 2027 年春节前后推出参数规模空前的 3.0。</p>
+<p><strong>「实战上手建议」</strong> 视频团队可先按“短指令生成初稿→对话式逐处修改→人工审片”拆分工作流，并保留现有模型作为回退；但 3.0 尚未发布，暂不宜依据参数规模或收入传闻做采购与产能承诺。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.techflowpost.com/en-US/newsletter/151723/bytedance-seedance-revenue-growth-slowdown-3-0-planned-for-2027-chinese-new-year" target="_blank" rel="noopener noreferrer">ByteDance Seedance revenue growth slows, version 3.0 slated ...</a></li>
+<li><a href="https://news.10jqka.com.cn/20261230/c683423982.shtml" target="_blank" rel="noopener noreferrer">字节跳动Seedance收入增长放缓，拟2027年春节前后推出Seedance 3.0</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#AI video</code>, <code>#Seedance</code>, <code>#frontier AI</code>, <code>#agentic video editing</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://telegram.me/zaihuapd/46103" target="_blank" rel="noopener noreferrer">Qwen-Image-3.5 发布：多轮编辑与原生 RGBA 输出</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>12 月 30 日，Qwen 发布图像生成与编辑模型 Qwen-Image-3.5，支持文生图、图生图和多轮编辑。官方称其经过 100 轮以上编辑仍保持像素级一致，可参考最多 10 张图片，原生输出 RGBA 透明图像，并支持数十种语言渲染。价格按张计：输入每张 0.008 美元，1K 与 2K 同价；输出 1K 每张 0.012 美元，2K 每张 0.024 美元。</p>
+<p>telegram · zaihuapd · 12月30日 09:56</p>
+<p><strong>「背景与机制」</strong> 据 QwenCloud 模型页，它把文生图、图生图和编辑统一到同一模型 [tool-2-1]；第三方介绍称其基于 Qwen Image 3.0 Pro，增加连续编辑模式、最多 10 张参考图和原生透明输出 [tool-2-2]，并能在 100 轮以上编辑中保持未编辑区域一致 [tool-2-3]。</p>
+<p><strong>「实战上手建议」</strong> 做角色或分镜一致性工作流时，可先用最多 10 张参考图跑多轮编辑小样，重点验证长轮次后未编辑区域的漂移，并按 1K 输出 0.012 美元/张、2K 0.024 美元/张估算成本；这些能力目前仍是厂商口径，本条公告未附独立基准或复现步骤，暂不宜直接替换生产管线。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.qwencloud.com/models/qwen-image-3.5?region=ap-southeast-1" target="_blank" rel="noopener noreferrer">Qwen - Image - 3 . 5 - QwenCloud</a></li>
+<li><a href="https://nanobanana.io/models/qwen-image-3-5" target="_blank" rel="noopener noreferrer">Qwen Image 3 . 5 AI Image Generator &amp; Editor | Nano Banana</a></li>
+<li><a href="https://theresanaiforthat.com/model/qwen-image-3-5/" target="_blank" rel="noopener noreferrer">Qwen Image 3 . 5 | AI Model | There&#x27;s An AI For That</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#frontier AI</code>, <code>#Qwen</code>, <code>#image generation</code>, <code>#AI image editing</code>, <code>#model release</code></p></div></article></div></section>
+  <footer class="footer">
+    Generated by Horizon · 2026-12-30
+  </footer>
+</main>
+
+<button id="topBtn" class="top-btn" type="button" title="返回顶部">↑</button>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('horizon-theme');
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('horizon-theme', next);
+  });
+
+  const pills = document.querySelectorAll('#filterPills .pill');
+  const groups = document.querySelectorAll('.section-group');
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    const target = p.dataset.filter;
+    groups.forEach(g => {
+      g.classList.toggle('hidden', target !== 'all' && g.dataset.section !== target);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  const sel = document.getElementById('archiveSelect');
+  sel.addEventListener('change', () => {
+    if (sel.value) location.href = sel.value;
+  });
+
+  fetch('archive.json').then(r => r.ok ? r.json() : null).then(list => {
+    if (!Array.isArray(list) || !list.length) return;
+    const current = "2026-12-30-zh.html";
+    sel.innerHTML = '';
+    list.forEach(item => {
+      const opt = document.createElement('option');
+      opt.value = item.file;
+      opt.textContent = item.date + ' (' + (item.count ?? '?') + '条)';
+      if (item.file === current) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }).catch(() => {});
+
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => {
+    topBtn.classList.toggle('show', window.scrollY > 360);
+  }, { passive: true });
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+</script>
+</body>
+</html>
