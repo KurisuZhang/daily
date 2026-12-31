@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Horizon 每日速递 - 2026-12-31 · Horizon 每日情报</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --text: #14171f;
+  --text-muted: #5b6475;
+  --border: #e4e7ee;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --score-high-bg: #dcfce7;
+  --score-high-fg: #15803d;
+  --score-good-bg: #dbeafe;
+  --score-good-fg: #1d4ed8;
+  --score-mid-bg: #f1f5f9;
+  --score-mid-fg: #475569;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #21262d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent-soft: rgba(88, 166, 255, 0.14);
+    --score-high-bg: rgba(34, 197, 94, 0.18);
+    --score-high-fg: #4ade80;
+    --score-good-bg: rgba(59, 130, 246, 0.18);
+    --score-good-fg: #60a5fa;
+    --score-mid-bg: #21262d;
+    --score-mid-fg: #9ca3af;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --border: #30363d;
+  --accent: #58a6ff;
+  --accent-soft: rgba(88, 166, 255, 0.14);
+  --score-high-bg: rgba(34, 197, 94, 0.18);
+  --score-high-fg: #4ade80;
+  --score-good-bg: rgba(59, 130, 246, 0.18);
+  --score-good-fg: #60a5fa;
+  --score-mid-bg: #21262d;
+  --score-mid-fg: #9ca3af;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.68;
+  font-size: 15.5px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 16px 10px;
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.archive-select {
+  appearance: none;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.theme-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 9px;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.pills::-webkit-scrollbar { display: none; }
+.pill {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill span {
+  opacity: 0.75;
+  margin-left: 3px;
+  font-size: 12px;
+}
+.pill.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 18px 14px 64px;
+}
+.hero {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.35;
+}
+.hero p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+.section-group {
+  margin-bottom: 26px;
+}
+.section-group.hidden {
+  display: none;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4px 12px;
+}
+.section-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.section-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.card-title h3 {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.card-title h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+.card-title h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.score-badge {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-top: 2px;
+}
+.score-high { background: var(--score-high-bg); color: var(--score-high-fg); }
+.score-good { background: var(--score-good-bg); color: var(--score-good-fg); }
+.score-mid  { background: var(--score-mid-bg);  color: var(--score-mid-fg);  }
+.card-body p {
+  margin: 0 0 10px;
+  word-break: break-word;
+}
+.card-body p:last-child {
+  margin-bottom: 0;
+}
+.card-body a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.card-body a:hover {
+  text-decoration: underline;
+}
+.card-body code {
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.card-body details {
+  margin: 10px 0;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+}
+.card-body summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+  user-select: none;
+}
+.card-body details ul {
+  margin: 8px 0 2px;
+  padding-left: 18px;
+}
+.card-body details li {
+  margin-bottom: 4px;
+}
+.empty-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  color: var(--text-muted);
+}
+.footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: 16px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.top-btn.show { display: flex; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <a class="brand" href="index.html">🌅 Horizon 每日情报</a>
+      <div class="controls">
+        <select id="archiveSelect" class="archive-select" aria-label="历史归档">
+          <option value="2026-12-31-zh.html" selected>2026-12-31 (11条)</option><option value="2026-12-30-zh.html">2026-12-30 (13条)</option>
+        </select>
+        <button id="themeBtn" class="theme-btn" type="button" title="切换深浅主题">🌓</button>
+      </div>
+    </div>
+    <div class="pills" id="filterPills">
+      <button class="pill active" data-filter="all">全部 <span>11</span></button><button class="pill" data-filter="sec-0">实时要闻与宏观财经 <span>6</span></button><button class="pill" data-filter="sec-1">AI 高效实践、Harness、视频与前沿热点 <span>5</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <h1>Horizon 每日速递 - 2026-12-31</h1>
+    <p>从 305 条内容中筛选出 11 条重要资讯。</p>
+  </div>
+  <section class="section-group" data-section="sec-0"><div class="section-header"><h2>实时要闻与宏观财经</h2><span class="section-count">6 条</span></div><div class="cards"><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">特朗普称美军袭击哈瓦那海军设施</a> </h3></div><span class="score-badge score-high">★ 10.0</span></div><div class="card-body"><p>特朗普表示，美军已袭击古巴首都哈瓦那的一处海军设施。这一表态出现在外界连日猜测美国将采取军事行动之后。现有信息未说明袭击的具体时间、伤亡情况或设施受损程度，也未提供美方更完整的官方解释。</p>
+<p>rss · BBC 中文实时要闻 · 12月31日 06:02</p>
+<p><strong>「背景脉络」</strong> 此前报道显示，美军于 12 月 28 日对哈瓦那一处军事设施实施“精准打击”；特朗普称行动针对古巴的无人机和导弹计划，目的是消除对美威胁，并提及要终结古巴共产党近 70 年的统治，而专家指出相关武器并不先进、射程有限。古巴随后宣布与美国断交、限令美国外交人员离境并暂停移民遣返航班。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.zaobao.com/news/world/story20261230-10225424" target="_blank" rel="noopener noreferrer">2026-12-30 — 美军空袭古巴 民众深陷两难</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261230-10225991" target="_blank" rel="noopener noreferrer">2026-12-30 — 特朗普称美古谈判顺利 古巴否认沟通</a></li>
+<li><a href="https://www.bbc.com/news/articles/ckz66p2x3lzeo" target="_blank" rel="noopener noreferrer">What reasons are US leaders giving for Cuba strikes ?</a></li>
+<li><a href="https://www.france24.com/en/americas/20261228-us-military-launches-a-precision-strike-against-cuba-trump-announces" target="_blank" rel="noopener noreferrer">Trump says US military objective ‘has been accomplished... - France 24</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#地缘政治</code>, <code>#国际要闻</code>, <code>#军事冲突</code>, <code>#美国</code>, <code>#古巴</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/world/story20261231-10232167" target="_blank" rel="noopener noreferrer">古巴加强哈瓦那军事部署</a> </h3></div><span class="score-badge score-high">★ 9.5</span></div><div class="card-body"><p>据路透社援引三名目击者报道，古巴军方 12 月 31 日加强首都哈瓦那的军事部署，武装军车和荷枪实弹的士兵出现在多个战略要地。古巴内政部旁一条街道禁止车辆通行并由持枪人员把守，革命广场出现武装军车及防空武器，哈瓦那西部一些政府高官居住区也有士兵或军车驻守。此前 12 月 28 日，美军空袭哈瓦那港口附近多处军事设施，美国总统特朗普称古巴无人机技术对美国构成威胁；古巴总统迪亚斯-卡内尔表示将尽力避免军事冲突升级，但保留自卫权。</p>
+<p>rss · 联合早报·实时国际 · 12月31日 15:51</p>
+<p><strong>「背景脉络」</strong> 此次部署发生在 12 月 28 日美军空袭哈瓦那港区军事设施之后。迪亚斯-卡内尔 12 月 30 日否认古巴无人机对美国构成威胁，称美方展示照片中的许多无人机为商用无人机、部分遭袭设施实为家电组装厂；同期美古尚未正式重启谈判，哈瓦那拒绝在军事压力下谈判。</p>
+<p><strong>「核心影响」</strong> 哈瓦那市中心道路管制和战略要地军事化已对当地交通与商业活动造成直接干扰；武装军车和防空武器公开部署，增加了误判及冲突升级的风险。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.zaobao.com/news/world/story20261230-10227169" target="_blank" rel="noopener noreferrer">2026-12-30 — 古巴总统否认无人机对美构成威胁</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261230-10226280" target="_blank" rel="noopener noreferrer">2026-12-30 — 空袭加剧美古谈判阻力 鲁比奥斡旋承压</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#地缘政治</code>, <code>#国际要闻</code>, <code>#军事冲突</code>, <code>#古巴</code>, <code>#美国</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://wallstreetcn.com/livenews/3224537" target="_blank" rel="noopener noreferrer">白宫确认加拿大汽车关税升至 35%</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>据彭博 2026 年 12 月 31 日报道，白宫确认美国将把对加拿大汽车的关税提高至 35%，同时对加拿大“合格企业”的汽车进口关税下调至 10%。报道未说明两项税率安排的适用条件、生效时间及“合格企业”的具体认定标准，也未交代 35%与 10%两档税率之间的关系。</p>
+<p>rss · 华尔街见闻全球快讯 · 12月31日 21:45</p>
+<p><strong>「背景脉络」</strong> 美加汽车贸易摩擦在 2026 年持续升级。2026 年 8 月，特朗普在双边贸易谈判破裂后表示，将自次年 1 月 1 日起把加拿大汽车和钢铁关税提高至 50%。</p>
+<p><strong>「核心影响」</strong> 35%的关税将直接抬高加拿大整车对美出口成本，对车企及零部件供应商形成利润压力，并可能推高美国市场部分车型价格。对“合格企业”适用 10%税率，则可能促使企业调整合规安排和供应链布局。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.aljazeera.com/economy/2026/8/24/trump-slams-canada-with-new-50-percent-auto-tariffs-for-2027" target="_blank" rel="noopener noreferrer">Trump slams Canada with new 50 percent auto tariffs ... | Al Jazeera</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#国际要闻</code>, <code>#政策动态</code>, <code>#财经商业</code>, <code>#产业趋势</code>, <code>#地缘政治</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/world/story20261231-10231560" target="_blank" rel="noopener noreferrer">美国空袭后施压古巴 古巴总统誓言不屈服</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>美军于 12 月 28 日空袭哈瓦那一座海军造船厂后，美国政府继续向古巴施压，美国总统特朗普称美方已与古巴领导层接触，并明确表示希望结束古巴共产党统治，同时警告可能发动更多袭击。古巴总统迪亚斯-卡内尔 12 月 30 日接受国营电台采访时，否认古巴武器对美国构成威胁，誓言捍卫 1959 年革命成果，并称古巴不会投降或向美国“屈膝”。特朗普声称该造船厂生产威力强大的武器、可能采用伊朗技术，但 CNN 和 CBS 援引消息人士称，美国中央情报局评估古巴自产无人机无法飞抵美国。</p>
+<p>rss · 联合早报·实时国际 · 12月31日 10:29</p>
+<p><strong>「背景脉络」</strong> 据此前报道，12 月 28 日的空袭针对古巴军事设施，特朗普称旨在消除古巴无人机和导弹项目威胁，并提及要终结古巴共产党近 70 年的统治；哈瓦那在空袭后拒绝在军事压力下谈判。</p>
+<p><strong>「核心影响」</strong> 美国政府已建议在古美国公民考虑离境，特朗普并警告可能发动更多袭击，短期内美古军事与外交对抗面临进一步升级风险。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.zaobao.com/news/world/story20261230-10225424" target="_blank" rel="noopener noreferrer">2026-12-30 — 美军空袭古巴 民众深陷两难</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261230-10226280" target="_blank" rel="noopener noreferrer">2026-12-30 — 空袭加剧美古谈判阻力 鲁比奥斡旋承压</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#地缘政治</code>, <code>#国际要闻</code>, <code>#军事冲突</code>, <code>#古巴</code>, <code>#美国</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/world/story20261231-10230359" target="_blank" rel="noopener noreferrer">美情报评估：古巴政权仍稳固</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>据美国有线电视新闻网（CNN）引述五名消息人士报道，美国情报机构近期评估认为，尽管特朗普政府过去一年多持续加大对古巴的经济与军事施压，古巴政权仍相信自己能熬过压力，政权根基依然稳固。评估认为，美军 12 月 28 日对哈瓦那海军设施的打击不会促使古巴出现新领导层，也难以实现特朗普所称让古巴人民获得自由的目标。美国驻古巴大使馆 12 月 30 日发布安全警示，要求在古美国公民就地避难，并建议考虑撤离；由于空袭导致古巴空中交通中断，数千名美国公民可能滞留。报道还称，国务卿鲁比奥在与国会议员通话中承认，古巴现政权以外尚不存在替代权力结构。</p>
+<p>rss · 联合早报·实时国际 · 12月31日 09:46</p>
+<p><strong>「背景脉络」</strong> 美军 12 月 28 日空袭哈瓦那港军事设施，特朗普称行动旨在摧毁古巴的无人机和导弹项目；古巴总统迪亚斯-卡内尔否认相关无人机对美国构成威胁。联合国安理会 12 月 29 日召开紧急会议，俄罗斯、中国、法国和英国均谴责或拒绝支持美方行动。</p>
+<p><strong>「核心影响」</strong> 美国使馆要求就地避难并建议撤离，加上空袭导致古巴空中交通中断，已对在古美国公民构成直接的出行与滞留风险；报道中的情报评估也可能影响华盛顿后续对古施压方式的取舍。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.zaobao.com/news/world/story20261230-10225424" target="_blank" rel="noopener noreferrer">2026-12-30 — 美军空袭古巴 民众深陷两难</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261230-10225924" target="_blank" rel="noopener noreferrer">2026-12-30 — 安理会紧急会议谴责美国打击古巴 美方外交孤立</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261230-10227169" target="_blank" rel="noopener noreferrer">2026-12-30 — 古巴总统否认无人机对美构成威胁</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#地缘政治</code>, <code>#国际要闻</code>, <code>#美古关系</code>, <code>#军事冲突</code>, <code>#政策动态</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/world/story20261231-10230885" target="_blank" rel="noopener noreferrer">特朗普签法禁中国车入美至少 15 年</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>美国总统特朗普 12 月 30 日签署法案，至少到 2042 年禁止中国汽车进入美国市场，并允许商务部无限期延长禁令；白宫官员向路透社证实，到 2032 年禁令将扩大至中国重型卡车和巴士。同日，特朗普签署公告，自 2027 年 1 月 1 日起对进口精炼铜征收 15%关税，2028 年 1 月 1 日起上调至 30%。中国外交部发言人毛宁对此表示强烈不满，指美方泛化国家安全概念、将经贸问题政治化，并称中方将坚决维护自身正当权益。美国议员以国家安全和就业为由支持禁令，称中国车企可能夺取大量市场份额并收集美国驾驶人数据；批评者则认为，在美国车企削减电动车型之际，该法案将价廉物美的中国电动汽车拒之门外。</p>
+<p>rss · 联合早报·实时国际 · 12月31日 09:43</p>
+<p><strong>「背景脉络」</strong> 此前，拜登政府在 2025 年初卸任前已实施法规，禁止大多数中国汽车制造商在美国销售或制造汽车，理由是车辆可能将敏感驾驶人数据传回中国；中国电动汽车在美国还面临超过 100%的关税。美国车企曾警告中国汽车在欧洲、墨西哥等市场份额大幅增长，并大力游说国会推动禁令。</p>
+<p><strong>「核心影响」</strong> 该禁令将至少在十余年内把中国车企挡在全球利润最高的美国汽车市场之外，并在美国车企纷纷削减电动车型之际减少美国消费者的低价电动车选择。铜关税将抬高美国精炼铜进口成本——美国约一半铜需求依赖进口，智利占其精炼铜进口量的 46%，分析师预计智利及其他供应国将寻求关税豁免。</p>
+<p><strong>标签</strong>: <code>#地缘政治</code>, <code>#贸易政策</code>, <code>#汽车产业</code>, <code>#宏观经济</code></p></div></article></div></section>
+<section class="section-group" data-section="sec-1"><div class="section-header"><h2>AI 高效实践、Harness、视频与前沿热点</h2><span class="section-count">5 条</span></div><div class="cards"><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener noreferrer">Grok 5：1.8T 循环 Transformer 与 RL 栈重写</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>Hacker News 讨论的焦点是 Grok 5 发布及其披露的架构与训练规模：评论称其为 1.8 万亿参数的循环 Transformer，使用 100 万亿 token 训练，并把 RL 栈重写得更灵活以提升实验吞吐。讨论还强调，安全策略应压制真正有害行为，同时保留网络安全、机器学习、游戏开发等合法用途的自主空间。由于原帖正文未提供，具体基准、成本和实际能力仍无法从现有材料独立核实。</p>
+<p>hackernews · jdoliner · 12月31日 20:43 · <a href="https://news.ycombinator.com/item?id=51138528" target="_blank" rel="noopener noreferrer">社区讨论</a></p>
+<p><strong>「背景与机制」</strong> 据发布页与二手报道，Grok 5 被描述为 1.8 万亿参数的循环 Transformer，训练使用 100 万亿 token；报道还称其在 220,000 块 NVIDIA GPU 的 GB300 NVL72 集群上耗时 11 天，配套自研 CUDA/PTX 推理引擎，单 GPU token 吞吐为 Grok 4.7 的 5 倍（tool-2-1、tool-2-2、tool-2-3）。这些目前主要是厂商/媒体口径，尚缺独立基准验证；循环结构意味着每 token 运行更多层，实际质量与成本仍需实测（tool-2-2）。</p>
+<p><strong>「实战上手建议」</strong> 做训练栈的团队可借鉴“先重写 RL 栈、把实验吞吐放在首位”的思路；做应用选型的团队则应在编码等真实任务上做小规模 A/B，记录延迟、吞吐与单任务成本，再决定是否从现有模型切换。</p>
+<p><strong>「社区讨论」</strong> 评论最认可的两点是：安全策略不应把合法专业用户当幼儿，以及把 RL 栈重写为高实验吞吐的基础设施；也有用户直言希望 Grok 5 在编码上强到可以替代 Anthropic。疑问则集中在各家实验室是否其实收敛到同一套算法与优化，以及这些披露能否转化为真实体验。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener noreferrer">Introducing Grok 5 | SpaceX Super Intelligence</a></li>
+<li><a href="https://www.unite.ai/spacex-super-intelligence-debuts-grok-5-beta-with-50-api-discount/" target="_blank" rel="noopener noreferrer">SpaceX Super Intelligence Debuts Grok 5 Beta With 50% API ...</a></li>
+<li><a href="https://aicoder.com/news/news-20261231-elon-musk-grok-5-beta-select-users-tesla-spacex-benchmarks" target="_blank" rel="noopener noreferrer">SpaceX Super Intelligence Officially Introduces Grok 5 Beta ...</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#frontier AI</code>, <code>#Grok 5</code>, <code>#model launch</code>, <code>#model architecture</code>, <code>#RL training</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">Agent Sprite Forge：提示词生成 2D 游戏素材与浏览器游戏</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>0x0funky/agent-sprite-forge 是一个用 Python 编写的 Agent Skills 仓库，目标是把一句请求转成 2D 游戏素材：角色、动作、地图，以及可直接在浏览器里玩的完整小游戏。它当前在 GitHub daily trending 上约有 1.59 万星，单日新增 1,251 星。现有材料只确认了仓库定位与热度，尚未给出具体技能文件、安装方式或可复现的生成流程，因此更适合先当作值得考察的技能生态，而不是已验证的生产管线。</p>
+<p>github · 0x0funky · 12月31日 22:30</p>
+<p><strong>「背景与机制」</strong> 它面向 Claude Code、Codex、Grok 和 Antigravity 等代理环境，技能可从提示词生成角色动作、精灵表、地图、透明 PNG 帧和 GIF，并进一步产出浏览器可玩的游戏。第三方目录在 2026 年 11 月 7 日记录其约 5,361 星，当前 trending 元数据已升至 15,888 星，显示关注度短期快速上升；同一目录也标注了“red flags”，采用前应自行核验。</p>
+<p><strong>「实战上手建议」</strong> 想评估是否接入，先用同一角色提示词跑通“角色/动作→地图→浏览器小游戏”的最小链路，重点检查动作是否连贯、素材能否直接使用、游戏是否真能运行；在缺少实现细节的情况下，不要仅凭热度把它当成成熟生产管线。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">GitHub - 0 x 0 funky / agent - sprite - forge : Agent skills that turn...</a></li>
+<li><a href="https://github.day/resources/agent-sprite-forge" target="_blank" rel="noopener noreferrer">agent - sprite - forge : Agent Skill for generating… | github .day</a></li>
+<li><a href="https://ailately.com/skills/agent-sprite-forge" target="_blank" rel="noopener noreferrer">agent - sprite - forge : an AI skill with 5,361 GitHub stars</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#2D game art</code>, <code>#AI game generation</code>, <code>#browser games</code>, <code>#open-source</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills：工程师的可复用 Agent Skills 仓库</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>Matt Pocock 的 `mattpocock/skills` 把个人 `.agents` 目录中的可复用 Agent Skills 整理开源，定位为“给真正工程师用的技能”集合。仓库以 Shell 为主，当前约 36.4 万星、单日新增 1,482 星；但条目只提供仓库元数据，具体技能清单、实现方式和可复现性都无法从现有证据确认。</p>
+<p>github · mattpocock · 12月31日 22:30</p>
+<p><strong>「背景与机制」</strong> 这类仓库把可复用的 Agent Skills 打包，供编码代理按需加载；`mattpocock/skills` 的安装方式是 `npx skills @latest add mattpocock/skills`，安装器会让你选择具体技能和目标代理（如 Cursor、OpenCode、Devin、Windsurf、Amp），省略 `-a` 也可交互选择。更新用 `npx skills @latest update`；作者站点还称安装后可通过 slash command 调用，并列出 Claude Code 与 Skills.sh 作为使用入口。</p>
+<p><strong>「实战上手建议」</strong> 先把仓库当技能目录筛选，不要整套接入：优先挑与当前项目直接相关的技能，在小任务中验证其指令、依赖和可复现性；仓库以 Shell 为主，接入前还应检查脚本的权限与运行环境。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">GitHub - mattpocock / skills : Skills for Real Engineers . Straight from...</a></li>
+<li><a href="https://github.com/mattpocock/skills?ck_subscriber_id=3312975854" target="_blank" rel="noopener noreferrer">GitHub - mattpocock / skills : Skills for Real Engineers . Straight from...</a></li>
+<li><a href="https://www.aihero.dev/skills" target="_blank" rel="noopener noreferrer">AI Skills for Real Engineers</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#agent tooling</code>, <code>#AI workflow</code>, <code>#open source</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://x.com/dotey/status/2138570246747234407" target="_blank" rel="noopener noreferrer">Remy Gaskell 的个人 AI 操作系统实战课</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>这不是新模型或新框架发布，而是 Remy Gaskell 在 Open Residency 的一堂 2 小时 24 分实战课：他把个人 AI 操作系统拆成“观察—思考—行动”循环，并用上下文、技能、模型、工具四个杠杆来调校现成 Agent Harness，而不是自己造智能体。实操层面，他用本地 Markdown（CLAUDE.md、context/、@memory.md）保存持久业务记忆，用 MCP 接入权限受控的工具，把竞品广告分析、邮件标题、棚拍等流程封成按需加载的技能，并以“控股公司—子公司”的两层目录统一调度。课程还给出六大工具栈、Composio 托管连接器、成本账本和团队转型路径；但公开材料是精编文稿，不是可独立复现的完整课程包。</p>
+<p>rss · X @dotey (宝玉 / AI 汇总与工作流) · 12月31日 09:37</p>
+<p><strong>「背景与机制」</strong> Open Residency 对 Remy 的介绍是：他教创始人用智能体运营业务，针对的正是“每次会话都从零敲提示词”的用法（tool-2-1）；完整课程视频也已上线（tool-2-2）。因此这期内容的价值不在某个模型榜单，而在于把 Claude Code、Codex、Manus 等不同 Harness 背后的通用调校方法讲清楚——换车不换开法。</p>
+<p><strong>「实战上手建议」</strong> 先搭最小可用闭环：在单一项目根目录放 CLAUDE.md、context/ 和 @memory.md，只写稳定事实、品牌语气与常用流程；再把重复任务按“过程先行”封成 skill，例如竞品广告分析、beehiiv 邮件标题、家具棚拍，并用 MCP 管理权限、接入 Composio 等连接器。课程提到的 300 美元/月套餐对应约 6000 美元算力补贴是主讲人的行业账本，不是可复现报价，落地前先用小任务核算实际调用成本。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://openresidency.com/remy-gaskell" target="_blank" rel="noopener noreferrer">AI with Remy — Open Residency</a></li>
+<li><a href="https://www.youtube.com/watch?v=5p-sq8v3OXw" target="_blank" rel="noopener noreferrer">AI Agents : The Most Valuable Skill You Can Learn in 2027 (Full Course )</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent harness</code>, <code>#context engineering</code>, <code>#agent skills</code>, <code>#MCP</code>, <code>#AI workflow</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://magazine.sebastianraschka.com/p/the-state-of-llms-2026" target="_blank" rel="noopener noreferrer">Raschka 2026 大模型年度回顾：开源三阵营与差距追踪</a> </h3></div><span class="score-badge score-good">★ 7.0</span></div><div class="card-body"><p>Sebastian Raschka 的年度回顾统计到 2026 年有 98 个主要开源权重 LLM 发布，并按其 LLM Architecture Gallery 的口径合并同版本变体、单独计算 Qwen3.5/3.6 与 DeepSeek-V4.1-Flash 的后续刷新。文章把开源模型分为本地运行、低成本 API、挑战最强闭源模型三类使用场景，并用 Artificial Analysis Progress Index v1 追踪开源与闭源的时间差：Kimi K3.1 Pro 得分 336.8，截至 12 月 23 日落后 Claude Fable 5.1 约 113 天；更便宜的 DeepSeek V4.1 Flash 1214 得分 332.9，落后 Claude Opus 5 约 152 天。由于只提供了开头和第一节，架构与训练部分的具体结论尚无法核实。</p>
+<p>rss · Ahead of AI (Sebastian Raschka) · 12月31日 12:06</p>
+<p><strong>「背景与机制」</strong> 这是作者延续《The State of LLMs 2025》的年度盘点，重点覆盖 2026 年开源权重模型、架构变化、训练方法、文本分类器回归决策模型以及 2027 年展望。文中的“落后天数”基于 Artificial Analysis Progress Index v1；该指数用项目反应理论模型把任务级与汇总结果放到同一尺度，官方建议用它做跨较长时间段的模型比较，而选当前模型则看 Intelligence Index。</p>
+<p><strong>「实战上手建议」</strong> 选型时先按“本地运行 / 低成本 API / 高难任务”三阵营明确约束，再决定是否值得为缩小与闭源模型的差距付费；若工作流已稳定，优先固定可自托管的开源权重版本，避免供应商下线或替换模型打断流程。注意本文证据只覆盖开头与第一节，架构和训练部分的具体结论需等全文核实。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://artificialanalysis.ai/methodology/progress-index" target="_blank" rel="noopener noreferrer">Artificial Analysis Progress Index v1 Methodology</a></li>
+<li><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index" target="_blank" rel="noopener noreferrer">Artificial Analysis Progress Index v1: Language Model ...</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#frontier AI</code>, <code>#open-weight models</code>, <code>#LLM architectures</code>, <code>#high-signal curation</code>, <code>#model training</code></p></div></article></div></section>
+  <footer class="footer">
+    Generated by Horizon · 2026-12-31
+  </footer>
+</main>
+
+<button id="topBtn" class="top-btn" type="button" title="返回顶部">↑</button>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('horizon-theme');
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('horizon-theme', next);
+  });
+
+  const pills = document.querySelectorAll('#filterPills .pill');
+  const groups = document.querySelectorAll('.section-group');
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    const target = p.dataset.filter;
+    groups.forEach(g => {
+      g.classList.toggle('hidden', target !== 'all' && g.dataset.section !== target);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  const sel = document.getElementById('archiveSelect');
+  sel.addEventListener('change', () => {
+    if (sel.value) location.href = sel.value;
+  });
+
+  fetch('archive.json').then(r => r.ok ? r.json() : null).then(list => {
+    if (!Array.isArray(list) || !list.length) return;
+    const current = "2026-12-31-zh.html";
+    sel.innerHTML = '';
+    list.forEach(item => {
+      const opt = document.createElement('option');
+      opt.value = item.file;
+      opt.textContent = item.date + ' (' + (item.count ?? '?') + '条)';
+      if (item.file === current) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }).catch(() => {});
+
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => {
+    topBtn.classList.toggle('show', window.scrollY > 360);
+  }, { passive: true });
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+</script>
+</body>
+</html>
