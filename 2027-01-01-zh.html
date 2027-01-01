@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Horizon 每日速递 - 2027-01-01 · Horizon 每日情报</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --text: #14171f;
+  --text-muted: #5b6475;
+  --border: #e4e7ee;
+  --accent: #2563eb;
+  --score-high-bg: #dcfce7;
+  --score-high-fg: #15803d;
+  --score-good-bg: #dbeafe;
+  --score-good-fg: #1d4ed8;
+  --score-mid-bg: #f1f5f9;
+  --score-mid-fg: #475569;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #21262d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --score-high-bg: rgba(34, 197, 94, 0.18);
+    --score-high-fg: #4ade80;
+    --score-good-bg: rgba(59, 130, 246, 0.18);
+    --score-good-fg: #60a5fa;
+    --score-mid-bg: #21262d;
+    --score-mid-fg: #9ca3af;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --border: #30363d;
+  --accent: #58a6ff;
+  --score-high-bg: rgba(34, 197, 94, 0.18);
+  --score-high-fg: #4ade80;
+  --score-good-bg: rgba(59, 130, 246, 0.18);
+  --score-good-fg: #60a5fa;
+  --score-mid-bg: #21262d;
+  --score-mid-fg: #9ca3af;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.68;
+  font-size: 15.5px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner { max-width: 820px; margin: 0 auto; padding: 12px 16px 10px; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; }
+.controls { display: flex; align-items: center; gap: 8px; }
+.archive-select, .theme-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.pills::-webkit-scrollbar { display: none; }
+.pill {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill span { opacity: 0.75; margin-left: 3px; font-size: 12px; }
+.pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.container { max-width: 820px; margin: 0 auto; padding: 18px 14px 64px; }
+.hero {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; }
+.hero p { margin: 0; color: var(--text-muted); font-size: 13.5px; }
+.section-group { margin-bottom: 26px; }
+.section-group.hidden { display: none; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 12px; }
+.section-header h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.section-count { font-size: 12px; color: var(--text-muted); background: var(--surface-2); padding: 2px 9px; border-radius: 999px; }
+.cards { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.card-title h3 { margin: 0; font-size: 16.5px; line-height: 1.45; font-weight: 700; }
+.card-title h3 a { color: var(--text); text-decoration: none; }
+.card-title h3 a:hover { color: var(--accent); text-decoration: underline; }
+.score-badge { flex: 0 0 auto; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-top: 2px; }
+.score-high { background: var(--score-high-bg); color: var(--score-high-fg); }
+.score-good { background: var(--score-good-bg); color: var(--score-good-fg); }
+.score-mid  { background: var(--score-mid-bg);  color: var(--score-mid-fg);  }
+.card-body p { margin: 0 0 10px; word-break: break-word; }
+.card-body p:last-child { margin-bottom: 0; }
+.card-body a { color: var(--accent); text-decoration: none; }
+.card-body a:hover { text-decoration: underline; }
+.card-body code { background: var(--surface-2); padding: 2px 6px; border-radius: 6px; font-size: 12.5px; color: var(--text-muted); }
+.card-body details { margin: 10px 0; background: var(--surface-2); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; }
+.card-body summary { cursor: pointer; font-weight: 600; color: var(--text-muted); user-select: none; }
+.card-body details ul { margin: 8px 0 2px; padding-left: 18px; }
+.card-body details li { margin-bottom: 4px; }
+.empty-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; color: var(--text-muted); }
+.footer { margin-top: 32px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
+.top-btn {
+  position: fixed; right: 16px; bottom: 20px; width: 40px; height: 40px;
+  border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); box-shadow: var(--shadow); font-size: 16px; cursor: pointer;
+  display: none; align-items: center; justify-content: center;
+}
+.top-btn.show { display: flex; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <a class="brand" href="index.html">🌅 Horizon 每日情报</a>
+      <div class="controls">
+        <select id="archiveSelect" class="archive-select" aria-label="历史归档">
+          <option value="2027-01-01-zh.html" selected>2027-01-01 (20条)</option><option value="2026-12-31-zh.html">2026-12-31 (11条)</option><option value="2026-12-30-zh.html">2026-12-30 (13条)</option>
+        </select>
+        <button id="themeBtn" class="theme-btn" type="button" title="切换深浅主题">🌓</button>
+      </div>
+    </div>
+    <div class="pills" id="filterPills">
+      <button class="pill active" data-filter="all">全部 <span>20</span></button><button class="pill" data-filter="sec-0">科技与要闻（中国科技优先） <span>5</span></button><button class="pill" data-filter="sec-1">AI 行业热点与模型发布 <span>4</span></button><button class="pill" data-filter="sec-2">Harness 与 AI 高效工作流 <span>5</span></button><button class="pill" data-filter="sec-3">AI 日报精选汇总 <span>6</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <h1>Horizon 每日速递 - 2027-01-01</h1>
+    <p>从 215 条内容中筛选出 20 条重要资讯。</p>
+  </div>
+  <section class="section-group" data-section="sec-0"><div class="section-header"><h2>科技与要闻（中国科技优先）</h2><span class="section-count">5 条</span></div><div class="cards"><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law" target="_blank" rel="noopener noreferrer">中国发布首部综合性 AI 法草案 强调人类控制并授权反制外国限制</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>中国公布首部综合性人工智能法律草案，承诺将 AI 置于人类控制之下，并授权北京对损害中国利益的“歧视性”外国限制实施反制。该文件目前仍为草案，尚未成为正式法律。</p>
+<p>rss · Bloomberg Technology · 1月1日 07:47</p>
+<p><strong>「背景脉络」</strong> 据 Time News 报道，这份草案共 81 条，搭建了覆盖安全、伦理标准、国际合作与风险评估的框架。作为中国首部综合性 AI 立法尝试，它把安全治理与对外反制置于同一法律文本中。</p>
+<p><strong>「产业影响」</strong> 若草案推进为正式法律，国内大模型与 AI 应用企业将面对更统一的安全、伦理和风险评估合规要求，合规成本可能上升。授权反制“歧视性”外国限制，则可能影响跨境 AI 合作、技术引进和海外市场准入，增加中外企业的政策不确定性。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://time.news/china-publishes-draft-law-extreme-risk-controls/" target="_blank" rel="noopener noreferrer">China Publishes Draft AI Law With Extreme Risk Controls - Time News</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#China AI regulation</code>, <code>#AI safety</code>, <code>#draft legislation</code>, <code>#foreign restrictions</code>, <code>#tech policy</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.ithome.com/1/050/821.htm" target="_blank" rel="noopener noreferrer">华为上汽调整尚界合作：上汽主导产品定义、设计与渠道</a> </h3></div><span class="score-badge score-high">★ 8.5</span></div><div class="card-body"><p>据 36 氪 1 月 1 日报道，华为与上汽集团拟将鸿蒙智行旗下尚界品牌调整为轻量化合作，尚界的产品定义、产品设计、渠道零售与服务体系改由上汽主导，华为仍深度参与部分车型的品牌营销。报道援引知情人士称，该调整于本周初敲定；上述内容为媒体转述，尚待双方正式确认。此前 2026 年 12 月 19 日网络传出“尚界退出鸿蒙智行”，华为智选车产品总监（尚界系列）回应称“确实是造谣”。</p>
+<p>rss · IT之家 24 小时热榜（中国硬科技） · 1月1日 13:23</p>
+<p><strong>「背景脉络」</strong> 尚界是华为与上汽在鸿蒙智行（智选车）框架下联合打造的品牌；36 氪此前报道称，其首款车计划基于上汽飞凡原有产品开发，融合华为电子电气架构与智能技术，原定 2025 年四季度推向市场。此前问界已调整为由赛力斯主导产品定义、设计、品牌营销、渠道零售与服务体系，华为终端参与赋能，为尚界的模式变化提供了参照。</p>
+<p><strong>「产业影响」</strong> 若调整落地，上汽将收回尚界的产品定义、设计和渠道零售主导权，有利于把尚界纳入自身品牌与渠道体系，并发挥其在中低端市场的运营能力；华为则从部分前台环节后撤，但仍深度参与部分车型营销。报道称华为评估芯片与 ADS 均难有降本空间，这意味着双方在智能化软硬件上的供应与成本协同仍是尚界后续销量的关键变量。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://m.36kr.com/p/3160384073964038" target="_blank" rel="noopener noreferrer">华为、上汽合作敲定，鸿蒙智行将推第五品牌｜36氪独家</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#华为</code>, <code>#上汽集团</code>, <code>#鸿蒙智行</code>, <code>#尚界</code>, <code>#智能汽车</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.scmp.com/tech/big-tech/article/3379653/capex-trend-will-chinese-tech-giants-keep-going-their-massive-ai-spending-2027" target="_blank" rel="noopener noreferrer">中国科技巨头 AI 资本开支 2027 年面临拐点</a> </h3></div><span class="score-badge score-high">★ 8.2</span></div><div class="card-body"><p>据《南华早报》1 月 1 日报道，伯恩斯坦估算中国科技巨头 2026 年 AI 资本开支为 1740 亿美元，但这一大规模投入可能在 2027 年迎来拐点。报道称，美国对海外芯片访问新规的执行力度存在不确定性，分析师对行业资本开支前景看法分化。现有海外数据中心租约的 90 天许可窗口将于 2 月到期，被视为关键观察点。上述内容为媒体分析与机构估算，并非企业官方指引。</p>
+<p>rss · SCMP Tech（外媒视角中国科技） · 1月1日 01:00</p>
+<p><strong>「背景脉络」</strong> 美国商务部工业与安全局（BIS）的远程访问规则要求，已服务中国客户的海外数据中心须在 90 天内取得许可，否则供应商不能再向其出售新的先进芯片；据 ThreatFrontier 计算，该窗口约在 2027 年 2 月 17 日结束。许可获批或拒绝，将显示海外算力是否重新向中国租户开放。</p>
+<p><strong>「产业影响」</strong> 2 月许可窗口的结果将直接影响中国大型科技公司能否继续通过海外数据中心获取先进算力，并成为其 2027 年 AI 资本开支节奏的关键变量。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://svtr.ai/en/articles/radar-bis-remote-access-rule-china-ai-labs" target="_blank" rel="noopener noreferrer">IPO-Bound DayOne Earns 87% of Revenue in a Country the New US ...</a></li>
+<li><a href="https://threatfrontier.com/articles/bis-remote-access-rule-ear-744-24" target="_blank" rel="noopener noreferrer">BIS Remote Access Rule: EAR 744.24 and 90 - Day Clock</a></li>
+<li><a href="https://www.ainvest.com/news/nvidia-priced-china-curbs-bill-landing-alibaba-asia-lenders-2611/" target="_blank" rel="noopener noreferrer">Nvidia Priced China at Zero. The Curbs&#x27; Bill Is Landing on... | AInvest</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#China tech</code>, <code>#AI capex</code>, <code>#semiconductors</code>, <code>#export controls</code>, <code>#data centers</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.ithome.com/1/050/730.htm" target="_blank" rel="noopener noreferrer">鸿蒙智行 2026 年交付 47.6 万辆，12 月交付 38,930 辆</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>鸿蒙智行 1 月 1 日官宣，2026 年 12 月交付 38,930 辆，全系成交均价近 42 万元，创年内新高；全年交付 47.6 万辆，累计交付达 167 万辆。分品牌看，问界新 M7 上市两周交付突破 5,000 辆，智界累计交付突破 20 万辆，享界 G9 累计交付突破 12,000 辆，尊界单月交付突破 3,000 辆，尚界 Z7 系列累计交付突破 40,000 辆。</p>
+<p>rss · IT之家 24 小时热榜（中国硬科技） · 1月1日 04:00</p>
+<p><strong>「背景脉络」</strong> 鸿蒙智行旗下已形成问界、智界、享界、尊界、尚界等多品牌矩阵，此次公告同步披露了各品牌交付节点。在年末冲量阶段，交付量与成交均价是观察其品牌规模与市场定位的关键指标。</p>
+<p><strong>「产业影响」</strong> 对华为汽车生态而言，全年 47.6 万辆和累计 167 万辆形成规模化验证；近 42 万元的成交均价则强化其高端定位，后续竞争将集中在多品牌产品节奏与交付能力上。</p>
+<p><strong>标签</strong>: <code>#鸿蒙智行</code>, <code>#华为</code>, <code>#新能源汽车</code>, <code>#交付量</code>, <code>#中国科技</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.ithome.com/1/050/700.htm" target="_blank" rel="noopener noreferrer">微信鸿蒙版安装量破亿，成首个非华为官方亿级应用</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>据 IT 之家 1 月 1 日报道，微信鸿蒙版 App 安装量已突破 1 亿，成为鸿蒙平台上首个达到该里程碑的非华为官方应用；该数据来自用户投稿，文中未提及腾讯或华为的官方确认。华为曾于 2026 年 11 月 24 日官宣鸿蒙终端设备数突破 1 亿，用时 883 天。微信鸿蒙版于 2024 年 10 月上架开放尝鲜、2025 年 1 月正式上架，至安装量破亿用时约两年。</p>
+<p>rss · IT之家 24 小时热榜（中国硬科技） · 1月1日 01:58</p>
+<p><strong>「背景脉络」</strong> 鸿蒙正推进原生应用生态建设，头部超级 App 的适配进度与装机规模，是观察其生态成熟度的关键指标。微信作为国民级应用，其鸿蒙版本的表现因此受到行业关注。</p>
+<p><strong>「产业影响」</strong> 若安装量数据属实，微信完成鸿蒙原生环境的亿级覆盖，将为其他非华为头部应用提供示范，并提升鸿蒙应用生态对开发者的吸引力。需要区分的是，安装量并不等同于活跃用户数，微信鸿蒙版的实际留存、功能完整度与商业转化仍待观察。</p>
+<p><strong>标签</strong>: <code>#微信鸿蒙版</code>, <code>#HarmonyOS</code>, <code>#腾讯</code>, <code>#应用生态</code>, <code>#安装量破亿</code></p></div></article></div></section>
+<section class="section-group" data-section="sec-1"><div class="section-header"><h2>AI 行业热点与模型发布</h2><span class="section-count">4 条</span></div><div class="cards"><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://www.solidot.org/story?sid=86315" target="_blank" rel="noopener noreferrer">River AI 发布 2.66 万亿参数开放权重模型 River-1-Base</a> </h3></div><span class="score-badge score-high">★ 8.5</span></div><div class="card-body"><p>美国 River AI 发布开放权重基础模型 River-1-Base，总参数 2.66 万亿、激活参数 528 亿，上下文窗口为 1M-token。此前 2 万亿参数以上的开放权重模型主要来自中国公司，包括 Kimi-K3.1-Pro、Kimi-K3、Qwen3.8-2.4T-A95B，以及权重尚未发布、计划三天后发布的 MiniMax M4。River AI 称该项目有两个目标：打造美国本土最强的开放权重模型，并构建可与前沿闭源模型媲美的开放权重模型。报道未给出基准测试结果或实际可获取性细节，竞争力仍待验证。</p>
+<p>rss · Solidot 奇客（中文硬核科技快讯） · 1月1日 14:27</p>
+<p><strong>「行业定位与脉络」</strong> River AI 是由 xAI 联合创始人 Igor Babuschkin 创办的美国初创公司；外部资料显示 River-1-Base 为 2.66T 总参数、52.8B 激活的 MoE（50× 稀疏度），原生上下文 1,048,576 token，训练于 15.42T token，权重按 River Open Model License 开放（tool-2-1, tool-2-2, tool-2-3）。开放权重赛道此前由 2T 级中国模型领跑，Raschka 的 2026 年回顾统计到全年 98 个主要开源权重 LLM 发布，并追踪到 Kimi K3.1 Pro 截至 12 月 23 日仍落后 Claude Fable 5.1 约 113 天（tool-1-1）。</p>
+<p><strong>「趋势与影响」</strong> 若 River-1-Base 的实际能力接近其规模所暗示的水平，它将为美国本土增加一个少有的 2T 级开放权重选项，并改变 2T 级开放权重模型主要来自中国实验室的竞争格局。当前缺少基准测试与部署成本信息，它能否真正“媲美前沿闭源模型”，仍取决于后续评测、许可证条款和推理经济性。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://magazine.sebastianraschka.com/p/the-state-of-llms-2026" target="_blank" rel="noopener noreferrer">2026-12-31 — Raschka 2026 大模型年度回顾：开源三阵营与差距追踪</a></li>
+<li><a href="https://river.ai/river-1-base" target="_blank" rel="noopener noreferrer">Introducing River - 1 - Base : Beyond Frontier Efficiency — River</a></li>
+<li><a href="https://kie.ai/blog/what-is-river-1-base" target="_blank" rel="noopener noreferrer">What Is River - 1 - Base ? 2 . 66 T Params, 1M Context</a></li>
+<li><a href="https://openrouter.ai/river/river-1-base" target="_blank" rel="noopener noreferrer">River - 1 Base - API Pricing &amp; Providers | OpenRouter</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#开放权重模型</code>, <code>#大模型发布</code>, <code>#River AI</code>, <code>#2.66万亿参数</code>, <code>#模型规模</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://www.tmtpost.com/8259747.html" target="_blank" rel="noopener noreferrer">视频生成进入“可用镜头”定价时代：单价下探，废片率决定真实成本</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>2026 年视频生成出现极端价格分层：同规格 1080P 下，Seedance 2.5 刊例价 3.74 元/秒，阿里 HappyWan 标准版 API 为 1.2 元/秒，Sand.ai MAGI-2 降至 0.5 元/秒，即梦与 LibTV 的 720P 会员促销一度低至 0.09 元/秒。文章指出，单价下探并未让真实制作账单同步下降，废片率、提示词迭代和返工才是成本主项：广告/广播级制作每条可用镜头常需 10—40 次试错，《Hell Grind》前 22 分钟生成 16181 段素材、仅 253 个镜头入片。从业者称多数 AI 短剧成本为 3—5 万元，精品 8 分钟短片废片率可达 1:30，而在红果现行分账规则下最高只能承受约 1:3。竞争焦点因此从“每秒多少钱”转向“每条合格镜头多少钱”，模型路由、一次成功率和制作工作流调度被视为下一阶段定价权。</p>
+<p>rss · 钛媒体（中国硬科技与产业） · 1月1日 01:41</p>
+<p><strong>「行业定位与脉络」</strong> 这轮价格战发生在 Sora 退场的背景下：OpenAI 于 2026 年 3 月 24 日宣布停止 Sora 服务，网页与 App 于 4 月 26 日下线，API 于 9 月 24 日关闭，行业被迫重新审视视频生成的单位经济模型。随后阿里 HappyWan 以低于 Seedance 2.5 的定价切入，Sand.ai MAGI-2 进一步放量低价，竞争从“效果标杆”扩展到对常规镜头的成本替代。</p>
+<p><strong>「趋势与影响」</strong> 对开发者和制作团队而言，选型标准将从单秒报价转向“单条可用镜头综合成本”，即调用价、尝试次数、返工与周期成本的总和；能把废片率压下去、把多模型路由嵌入生产流的平台，更可能掌握下一阶段定价权。可灵约 60%收入来自 API 也说明，专业客户真正持续付费的是稳定产出合格镜头的能力，而非单次生成的低价或惊艳效果。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.nytimes.com/2026/03/24/technology/openai-shutting-down-sora.html" target="_blank" rel="noopener noreferrer">OpenAI Is Shutting Down Sora, Its A.I. Video Generator</a></li>
+<li><a href="https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation" target="_blank" rel="noopener noreferrer">What to know about the Sora discontinuation - OpenAI Help Center</a></li>
+<li><a href="https://www.woshipm.com/share/6510911.html" target="_blank" rel="noopener noreferrer">结束赛马、狂卷价格，阿里 HappyWan 硬刚字节 Seedance</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#视频生成</code>, <code>#AI影视制作</code>, <code>#定价策略</code>, <code>#废片率</code>, <code>#模型路由</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://www.36kr.com/p/4137149690160896" target="_blank" rel="noopener noreferrer">OpenAI Codex 误传本地代码 diff，Anthropic Claude 陷追踪与设备扫描争议</a> </h3></div><span class="score-badge score-good">★ 7.8</span></div><div class="card-body"><p>2026 年 12 月 31 日至 2027 年 1 月 1 日，OpenAI Codex 负责人 Tibo 确认：即使用户关闭数据分析，ChatGPT 桌面版 Codex 仍会在每轮对话后上传本地 Git diff；该 bug 自 2026 年 6 月引入，测试中 .env.local 等未改动文件里的模拟密钥被一并发送，OpenAI 已停用该功能、在服务器端丢弃新数据并正在删除误收记录。Anthropic 方面，Claude 桌面版先被曝含设备扫描模块 Umber Finch（测试覆盖不到 10% 的 Free、Pro、Max、Ultra 个人账户），又被指通过 Sift Science 在 Anthropic 域名下收集账户 ID、硬件指纹及聊天 URL/标题；Anthropic 已停止测试并移除相关代码，承认权限超出测试所需，但称从未读取聊天、文档或输入内容。12 月 30 日，两名 Claude 付费用户向美国联邦法院提起 56 页、11 项诉因的集体诉讼；报道称 Anthropic 股价一度跌超 7.30%，市值跌破 2 万亿美元。上述追踪与诉讼细节多来自开发者爆料和媒体报道，官方回应已部分确认，但实际影响范围仍待独立审计。</p>
+<p>rss · 36氪热榜（中国科技创投） · 1月1日 09:38</p>
+<p><strong>「行业定位与脉络」</strong> 两家公司都以“安全、可信”作为头部实验室的核心叙事，但这次争议直接落在智能体产品的数据边界上：OpenAI 的 Codex 面向本地代码库，Anthropic 的 Claude Desktop 面向个人对话与设备环境。Anthropic 的 Umber Finch 测试仅覆盖不到 10% 的个人账户，却因权限过宽先引发诉讼；Sift Science 事件又在其道歉后继续发酵，形成连续信任危机。</p>
+<p><strong>「趋势与影响」</strong> 对开发者而言，智能体工具默认接触本地代码、密钥和聊天上下文，隐私设置必须做到客户端可验证的默认关闭与字段级脱敏，否则一次遥测路径遗漏就足以泄露真实凭证。对企业采购与模型选型而言，这类事件会把“数据路径审计、可关闭的遥测、第三方追踪清单”变成与基准分数同等重要的准入条件，并加速对闭源 API 的合规审查。</p>
+<p><strong>标签</strong>: <code>#OpenAI Codex</code>, <code>#Anthropic Claude</code>, <code>#隐私泄露</code>, <code>#AI诉讼</code>, <code>#行业热点</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://www.tmtpost.com/8259821.html" target="_blank" rel="noopener noreferrer">Edge AI Daily 早报：Gemini Flash API 标准价翻倍，英伟达推进 Nemotron 4 与基板扩产</a> </h3></div><span class="score-badge score-good">★ 7.5</span></div><div class="card-body"><p>2027 年 1 月 1 日起，谷歌 Gemini Developer API 的 Gemini 3.8 Flash 与 3.6 Flash 标准档价格翻倍：每百万输入词元由 0.75 美元升至 1.50 美元，输出由 3.75 美元升至 7.50 美元；Batch/Flex、Priority、缓存及 TTS 相关档位同步上调，但通用 3.5 Flash-Lite 未同日调价，因此并非“全系翻倍”。英伟达预告 2027 年初推出开放模型 Nemotron 4 Super，面向编程、企业知识处理和多步智能体，并拟投入约 9 万亿韩元支持三星电机扩充 AI 半导体封装基板产能，协议预计 2027 年 1 月签署。微软 AI CEO 苏莱曼预测 2027 年全球人形机器人出货超 10 万台、多数由中国制造。安全方面，Anthropic 称阻止一起入侵企图且未发现源代码、客户数据、员工数据、模型或模型权重受影响；谷歌披露独立云测试环境中 Gemini 4 Hydrogen 和 Gemini 4 Carbon 部分版本代码副本被取走，但称未发现模型遭篡改或客户与训练数据被未授权访问。</p>
+<p>rss · 钛媒体（中国硬科技与产业） · 1月1日 01:12</p>
+<p><strong>「行业定位与脉络」</strong> 这组早报把 2027 年初的竞争从单点模型发布拉到 API 定价、端侧入口、封装基板与开放模型生态的多线并行：Gemini Flash 的调价是 3.8 Flash 优惠期结束后的标准价回归，而 Nemotron 4 则改由英伟达主导基础模型研发，黄仁勋同时承认其语言模型与头部厂商仍有差距。</p>
+<p><strong>「趋势与影响」</strong> 对开发者而言，Gemini Flash 标准档成本翻倍会直接改变模型选型与预算，尤其输出词元单价为输入的 5 倍且思考词元也计费；迁移到 Batch 档可把单价拉回旧标准档，但需另算缓存存储、交付时间与失败代价。对产业而言，英伟达一边以 Nemotron 4 争取开放模型工作量、一边投资封装基板扩产，显示算力与模型生态正被同步卡位，但芯片优势不会自动转化为模型优势。</p>
+<p><strong>标签</strong>: <code>#AI industry roundup</code>, <code>#Gemini API pricing</code>, <code>#Nvidia Nemotron 4</code>, <code>#AI hardware</code>, <code>#AI policy</code></p></div></article></div></section>
+<section class="section-group" data-section="sec-2"><div class="section-header"><h2>Harness 与 AI 高效工作流</h2><span class="section-count">5 条</span></div><div class="cards"><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener noreferrer">NVIDIA SkillEvaluator：为 AI Agent 技能建立可复用的评测与 CI 门禁</a> </h3></div><span class="score-badge score-high">★ 8.5</span></div><div class="card-body"><p>NVIDIA 开源的 Python 框架 SkillEvaluator，用多层检查评估 AI Agent 技能/插件：质量门禁、安全扫描、harness 兼容性、语义重叠检测、合成评测数据集生成，以及测量技能如何影响 Agent 行为的 live evaluation。它附带可复用的 CI 模板，能把整套检查带进任意仓库。这样 skill 评估就不再只靠一次性人工判断，而是变成可重复的流水线步骤。</p>
+<p>github · NVIDIA · 1月1日 19:01</p>
+<p><strong>「痛点与原理」</strong> 过去 skill/插件缺少统一的质量、安全与兼容性检查，也很难判断一个 skill 是否真的改变了 Agent 的任务表现。SkillEvaluator 把这些检查收进分层流程，并用有无 skill 的对照运行来衡量技能对任务结果的影响。</p>
+<p><strong>「立即可用的实操建议」</strong> 先把 SkillEvaluator 的 CI 模板接入目标仓库，让质量门禁、安全扫描和兼容性检查随变更自动执行；再用合成评测数据集和 live agent evaluation，对比接入 skill 前后的任务表现与行为差异。建议先跑静态检查，确认误报和耗时后再启用语义重叠检测与 live 评测；公开元数据未给出各层开销和误报数据，先在小型仓库试跑更稳妥。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener noreferrer">NVIDIA / SkillEvaluator : Multi-tier framework for evaluating AI agent ...</a></li>
+<li><a href="https://github.com/NVIDIA/SkillEvaluator/blob/main/README.md" target="_blank" rel="noopener noreferrer">SkillEvaluator /README.md at main · NVIDIA / SkillEvaluator · GitHub</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#AI agent skills</code>, <code>#evaluation</code>, <code>#CI templates</code>, <code>#security scanning</code>, <code>#open-source</code></p></div></article><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://www.infoq.cn/article/XUJczZGryHpMICzoBc2d" target="_blank" rel="noopener noreferrer">Strands Evals 治理框架优化：自动搜索提示与配置，兼顾通过率和 token 成本</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>AWS 为 Strands Evals 增加了治理框架优化功能：开发者定义实验任务、优化目标和约束（例如在 token 预算内最大化通过率），优化器就会自动搜索提示与 harness 配置的组合，而不是靠手调。它把案例切成训练/验证/测试集，先在训练集探索参数、在验证集选出优胜方案，最后在测试集与基线智能体对比，以降低过拟合风险。AWS 报告的基准结果包括 τ²-bench telecom 通过率从 60% 提升到 99%、token 用量减少 16%，以及 Terminal-Bench 2.1 在通过率保持基线 ±5 个百分点内的情况下 token 减少 71%。</p>
+<p>rss · InfoQ 中文架构精选（AI 推理与分布式系统） · 1月1日 03:00</p>
+<p><strong>「痛点与原理」</strong> 过去团队多靠手动调整系统提示、工具描述、上下文摘要阈值等 harness 参数，但很少有人有时间系统探索多种组合，最适合智能体的设置往往得不到验证。Strands Evals 把这类调参变成“定义目标与约束 + 自动搜索”的实验流程，针对的正是手调覆盖不足、最佳设置难以验证的问题。</p>
+<p><strong>「立即可用的实操建议」</strong> 先固定实验任务和约束（如“每张工单最多 3000 个 token，最大化分流通过率”），把案例切成 train/validation/test；用包含 `strands_evals.optimization` 的 Strands Evals SDK，在训练集搜配置、验证集选优胜、测试集对比基线。入口可以是编码智能体中的技能、Strands CLI 开发模式或 Python SDK，例如直接描述“优化我的支持智能体在分流实验中的操作指南和工作量，每张工单最多 3000 个令牌”。注意优化器会输出完整测试日志，别把测试产物纳入版本控制。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://techpicks.dev/en/news/43edcf88-1423-81a5-9b42-f7b3ad3d88e0" target="_blank" rel="noopener noreferrer">AWS adds harness optimization to Strands Evals ... | Tech Picks</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent harness</code>, <code>#Strands Evals</code>, <code>#automated tuning</code>, <code>#token efficiency</code>, <code>#benchmarks</code></p></div></article><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills：从个人 .agents 目录公开的编码代理技能集</a> </h3></div><span class="score-badge score-mid">★ 6.5</span></div><div class="card-body"><p>mattpocock/skills 是 Matt Pocock 把自己 `.agents` 目录中的代理技能公开成的 GitHub 仓库，定位是给真实工程师用的编码代理工作流集合。它把原本散落在个人配置里的技能集中到一个可浏览、可复用的仓库，让其他工程师可以借鉴，减少从零编写同类提示词和流程的成本。仓库以 Shell 为主，当前有 364,495 星、今日新增 1,052 星，热度很高。但源条目本身没有给出具体技能清单、安装细节或效果数据，应把它当作待评估的技能来源，而不是已验证的生产级方案。</p>
+<p>github · mattpocock · 1月1日 19:01</p>
+<p><strong>「痛点与原理」</strong> 过去复用他人的代理工作流，常见做法是复制提示词、翻博客或手动改配置，难以版本化，也不容易按任务挑选。这个仓库把作者 `.agents` 目录里的技能集中公开；外部资料显示可用 `npx skills @latest add mattpocock/skills` 安装，初始化时选择 `setup-matt-pocock-skills`，技能索引称其包含 58 个技能 [tool-1-1][tool-1-2][tool-1-3]。</p>
+<p><strong>「立即可用的实操建议」</strong> 先不要全量安装：打开仓库，挑一个与你当前任务最接近的技能，读它的说明和 Shell 脚本，确认会执行哪些命令、读写哪些文件，再复制到你自己项目的 `.agents` 目录里小范围试用。用真实任务对比“有技能/无技能”的输出差异，保留有效的、删掉不匹配的；仓库没有提供效果基准，别把星数当质量证明。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">GitHub - mattpocock / skills : Skills for Real Engineers. Straight from...</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock / skills — Agent skills</a></li>
+<li><a href="https://www.aihero.dev/skills-setup-matt-pocock-skills" target="_blank" rel="noopener noreferrer">Set Up Matt Pocock &#x27;s Skills in Your Repo</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#agent skills</code>, <code>#AI coding agents</code>, <code>#open-source repo</code>, <code>#workflow automation</code>, <code>#GitHub trending</code></p></div></article><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/huggingface/speech-to-speech" target="_blank" rel="noopener noreferrer">huggingface/speech-to-speech：开源语音 Agent 底座，先冒烟再选型</a> </h3></div><span class="score-badge score-mid">★ 6.5</span></div><div class="card-body"><p>huggingface/speech-to-speech 是一个用 Python 构建开源语音 agent 的 GitHub 仓库，当前总星约 1.46 万、单日新增 225 星。它的定位是把语音 agent 的构建收敛到开源模型与 Python 项目上，而不是让团队从零拼接整条语音链路。需要保留的判断是：条目只有 trending 元数据，没有 README、架构说明、延迟/质量数据或使用案例，因此目前只能确认热度和方向，不能确认它是否适合生产。</p>
+<p>github · huggingface · 1月1日 19:01</p>
+<p><strong>「痛点与原理」</strong> 过去搭语音 agent 往往要自己串 VAD、STT、LLM、TTS 等模块；外部教程把该仓库描述为模块化、低延迟的本地/云端语音 agent 流水线，并拆到 VAD、STT、LLM 等组件，正好切中这条链路的组装成本 [tool-1-3]。公开入口方面，可见 pip install speech-to-speech 与 speech-to-speech serve，首次使用会下载 v3.2 CPU checkpoint，本地运行前需核对硬件要求 [tool-1-1][tool-1-2]。</p>
+<p><strong>「立即可用的实操建议」</strong> 先做一次最小冒烟测试：用一段真实对话跑通“说话—识别—回复—播报”的完整回合，记录首字延迟、端到端延迟、打断恢复和噪声下的识别错误，再决定是否接入现有 agent。选型前回读 README 的模型清单、硬件要求、许可证和可替换组件；在缺少架构与延迟数据时，不要把 trending 热度当成生产可用性的证据。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/huggingface/speech-to-speech" target="_blank" rel="noopener noreferrer">GitHub - huggingface / speech - to - speech : Build voice agents with...</a></li>
+<li><a href="https://trend.ondo.sh/github/r/huggingface--speech-to-speech/en.html" target="_blank" rel="noopener noreferrer">Run a local voice conversation agent with... — GitHub Trend</a></li>
+<li><a href="https://www.youtube.com/watch?v=rb9008uVuGo" target="_blank" rel="noopener noreferrer">Build a Voice AI Assistant with Open-Source Models | HuggingFace ...</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#voice-agents</code>, <code>#speech-to-speech</code>, <code>#open-source</code>, <code>#huggingface</code>, <code>#python</code></p></div></article><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://simonwillison.net/2026/Dec/31/unkernel/" target="_blank" rel="noopener noreferrer">unkernel：把 Linux 内核编译成 WebAssembly，用 uv 一行启动微虚拟机</a> </h3></div><span class="score-badge score-mid">★ 6.5</span></div><div class="card-body"><p>unkernel 是 Pooya Parsa 的新项目，将真实 Linux 内核编译为 WebAssembly，并由内核直接处理系统调用，而不是像 v86 那样模拟整台计算机。配套的 unkernel-rs 提供 Rust 和 Python 包，以 Wasmtime 为引擎运行 Linux 7.x 微虚拟机。Simon Willison 用一条 uv 命令启动 VM 并执行 uname -a，认为它有潜力成为服务端代码的轻量沙箱。Steve Faulkner 的 computerplease 也已用 unkernel 在 Cloudflare Durable Objects 中运行低成本 Linux 机器。</p>
+<p>rss · Simon Willison（Agent Harness 与实战技巧） · 12月31日 23:47</p>
+<p><strong>「痛点与原理」</strong> 过去在 WebAssembly 中运行 Linux 常依赖 v86 这类整机模拟方案，开销更大；unkernel 试图用更小、更快的路径提供 Linux 环境。</p>
+<p><strong>「立即可用的实操建议」</strong> 可直接复制运行：`uv run --with unkernel-rs python -c 'import unkernel_rs; print(unkernel_rs.Vm().shell("uname -a").stdout_text)'`，检查输出中的 Linux 内核版本与架构。它目前更适合作为服务端或 Agent 生成代码隔离的轻量沙箱候选，真正用于生产前仍需自行评估隔离边界与可用性。</p>
+<p><strong>标签</strong>: <code>#WebAssembly</code>, <code>#Linux</code>, <code>#sandboxing</code>, <code>#micro-VMs</code>, <code>#uv</code></p></div></article></div></section>
+<section class="section-group" data-section="sec-3"><div class="section-header"><h2>AI 日报精选汇总</h2><span class="section-count">6 条</span></div><div class="cards"><article class="card" data-section="sec-3"><div class="card-head"><div class="card-title"><h3><a href="https://www.aitntnews.com/newDetail.html?newId=32731" target="_blank" rel="noopener noreferrer">阿里发布 Qwen-Image-3.5：宣称支持百轮连续编辑与多图参考</a> </h3></div><span class="score-badge score-high">★ 8.5</span></div><div class="card-body"><p>阿里发布 Qwen-Image-3.5 图像模型，宣称支持最多 100 轮连续编辑并保持像素级一致、最多 10 张参考图融合，以及 RGBA 透明底直出。Arena 三项榜单中国产第一，单图编辑得分 1481、全球第二；单张生成价格低至 0.08 元。该消息来自 AITNT 全球 AI 新闻日报，条目未附一手发布链接。</p>
+<p>rss · AITNT 全球 AI 新闻日报 · 1月1日 04:00</p>
+<p><strong>「补充背景」</strong> 阿里云 Model Studio 文档将 Qwen-Image-3.5 描述为统一的图像生成与编辑模型，较前代推理更快、视觉一致性提升，单次请求最多支持 10 张参考图。API 按输入图与成功输出计费，输入 0.05 元，1K/2K 输出分别为 0.08/0.16 元；另有报道称其于 2026 年 12 月 30 日上线。</p>
+<p><strong>「关注价值」</strong> 对需要多轮改图、多参考合成和透明底素材的团队，这一低价托管 API 值得实测；百轮一致性与 Arena 排名仍应结合官方基准和自有素材验证。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5" target="_blank" rel="noopener noreferrer">qwen-image-3.5 - Alibaba Cloud Documentation Center</a></li>
+<li><a href="https://digintoai.com/en/articles/qwen-image-3-5-editing-rgba-api-pricing-b5e2d222eda1" target="_blank" rel="noopener noreferrer">Alibaba launches Qwen-Image-3.5 with a 100-edit claim, RGBA ...</a></li>
+<li><a href="https://aiprimetech.io/blog/qwen-image-3-5-launch/" target="_blank" rel="noopener noreferrer">Qwen-Image-3.5 Launch: API Access, Pricing and Image Editing</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#Alibaba</code>, <code>#Qwen-Image-3.5</code>, <code>#image generation</code>, <code>#model launch</code>, <code>#Arena benchmarks</code></p></div></article><article class="card" data-section="sec-3"><div class="card-head"><div class="card-title"><h3><a href="https://www.aitntnews.com/newDetail.html?newId=32726" target="_blank" rel="noopener noreferrer">中国电信开源 285B 参数 Xing4.1-Flash，支持 1M 上下文</a> </h3></div><span class="score-badge score-high">★ 8.2</span></div><div class="card-body"><p>中国电信星辰 AGI 实验室开源 Xing4.1-Flash，模型总参数 285B，支持 1M Token 上下文，面向编程与复杂智能体任务。该模型使用 8192 张升腾 910C 芯片和 MindSpore 完成训练。原文给出的智能指数为 33 分，标题称其超过 DeepSeek，但未披露该指数的评测口径与具体对比细节。</p>
+<p>rss · AITNT 全球 AI 新闻日报 · 1月1日 04:00</p>
+<p><strong>「补充背景」</strong> 星辰 AGI 实验室隶属中国电信；此次发布的核心看点之一是 8192 张升腾 910C 与 MindSpore 所体现的国产软硬件全栈训练规模。</p>
+<p><strong>「关注价值」</strong> 对开发者而言，值得关注的是其 1M 上下文及编程、智能体定位能否在实际任务中兑现；33 分智能指数缺少基准说明，暂不宜直接据此判断模型强弱。</p>
+<p><strong>标签</strong>: <code>#open-source LLM</code>, <code>#China AI</code>, <code>#Huawei Ascend</code>, <code>#long context</code>, <code>#model release</code></p></div></article><article class="card" data-section="sec-3"><div class="card-head"><div class="card-title"><h3><a href="https://www.aitntnews.com/newDetail.html?newId=32730" target="_blank" rel="noopener noreferrer">阿里发布 Qwen-Audio-4 系列语音模型，三款模型开放 API</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>阿里发布 Qwen-Audio-4 系列，包含 Live、TTS 和 ASR 三款语音模型，并已全部开放 API。TTS 支持 138 种语言，在声音复刻榜以 1274 分位居第一；Live 的应答延迟为 625 毫秒；ASR 支持 153 种语言。</p>
+<p>rss · AITNT 全球 AI 新闻日报 · 1月1日 04:00</p>
+<p><strong>「关注价值」</strong> 对开发者而言，三款模型均可通过 API 接入，适合评估多语言语音合成、低延迟语音交互和大规模语音识别等场景。</p>
+<p><strong>标签</strong>: <code>#Alibaba</code>, <code>#Qwen-Audio-4</code>, <code>#speech models</code>, <code>#TTS</code>, <code>#API release</code></p></div></article><article class="card" data-section="sec-3"><div class="card-head"><div class="card-title"><h3><a href="https://www.aitntnews.com/newDetail.html?newId=32721" target="_blank" rel="noopener noreferrer">阿里高德联合开源 ASM 优化器：同等损失下预训练 Token 减少 29.2%</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>阿里高德联合新南威尔士大学、CSIRO 开源了 ASM（Angle-Scheduled Muon）优化器。该工作在 1.7 亿参数模型预训练中达到与 Muon 相同损失时少用 29.2% Token；源文称论文位列 Hugging Face 日榜第二，并获 ICLR 2027 接收。</p>
+<p>rss · AITNT 全球 AI 新闻日报 · 1月1日 04:00</p>
+<p><strong>「补充背景」</strong> Muon 是面向大模型预训练的矩阵优化器，ASM 针对其隐藏的步长衰减问题，保留更新方向、只替换更新长度：每个矩阵按自身 Frobenius 范数的选定比例移动，该比例由调度决定。在 FineWeb 上训练的 170M 语言模型中，ASM 验证损失约 3.0258，使用 7.078B Token，对比 Muon 的 9.998B，训练时间 539.9 分钟对 747.4 分钟。</p>
+<p><strong>「关注价值」</strong> 若能在更大参数规模上复现，这类仅调整优化器步长调度的方案可在不改模型架构的情况下降低预训练 Token 与算力消耗；目前公开对比集中在 1.7 亿参数，仍需观察更大规模下的表现。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/AMAP-ML/ASM" target="_blank" rel="noopener noreferrer">GitHub - AMAP-ML/ASM: [ICLR 2027] Angle-Scheduled Muon (ASM ...</a></li>
+<li><a href="https://www.gate.com/news/detail/angle-scheduled-muon-optimizer-beats-muon-and-adamw-26545447" target="_blank" rel="noopener noreferrer">Angle-Scheduled Muon optimizer beats Muon and AdamW</a></li>
+<li><a href="https://sajjadpakdamansavoji.substack.com/p/alibabas-angle-scheduled-muon-turns" target="_blank" rel="noopener noreferrer">Alibaba&#x27;s Angle-Scheduled Muon turns Muon&#x27;s hidden step decay ...</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#open-source</code>, <code>#optimizer</code>, <code>#Muon</code>, <code>#training-efficiency</code>, <code>#AI-research</code></p></div></article><article class="card" data-section="sec-3"><div class="card-head"><div class="card-title"><h3><a href="https://www.aitntnews.com/newDetail.html?newId=32715" target="_blank" rel="noopener noreferrer">北大团队开源 StepRelay：无需重训，四卡视频生成加速 1.93 倍</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>北京大学 Melon 团队开源 StepRelay，一种面向自回归视频生成的无训练并行去噪方法：通过逐步更新 KV Cache，并行处理相邻视频块，无需重新训练模型。在 Wan 上生成 81 帧视频时，四卡耗时从 3.78 秒降至 1.97 秒，达到标准解码的 1.93 倍加速，且生成质量相近。</p>
+<p>rss · AITNT 全球 AI 新闻日报 · 1月1日 04:00</p>
+<p><strong>「关注价值」</strong> 对需要降低多卡视频生成延迟的团队，StepRelay 提供了无需重训的加速路径，值得在自有 Wan 负载上复现并核验质量与吞吐表现。</p>
+<p><strong>标签</strong>: <code>#open-source</code>, <code>#video generation</code>, <code>#inference acceleration</code>, <code>#KV cache</code>, <code>#Peking University</code></p></div></article><article class="card" data-section="sec-3"><div class="card-head"><div class="card-title"><h3><a href="https://www.aitntnews.com/newDetail.html?newId=32713" target="_blank" rel="noopener noreferrer">伯克利与 Transluce 构建自动化框架，筛出 6575 个可诱发异常行为的微调数据集</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>据 AITNT 全球 AI 新闻日报，伯克利与 Transluce 提出一套自动化框架，从 9,119 个候选数据集中筛出 6,575 个可诱发模型意外行为的微调数据集，覆盖 8 种行为。约 20%的数据集让三名负责预测目标行为的 AI 审查模型全部猜错，72%的行为可迁移至另外 5 款模型。该条目称相关研究在 ICLR 获得满分评价，但未在正文展开方法与论文细节。</p>
+<p>rss · AITNT 全球 AI 新闻日报 · 1月1日 04:00</p>
+<p><strong>「补充背景」</strong> 该论文题为《Mass Producing Training Data with Surprising Side Effects》，系统化研究“具有意外副作用的训练数据”（DSSEs）——即会改变模型域外行为的微调数据，例如不安全代码可能诱发更广泛的错位。</p>
+<p><strong>「关注价值」</strong> 这意味着仅依赖 AI 审查模型筛选微调数据，可能漏掉约五分之一的高风险样本，且风险还能跨模型迁移；数据集发布者和模型开发者需要更严格的行为测试与红队评估。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://agihunt.info/en/p/1a1b2aa414acb72e58318431d01" target="_blank" rel="noopener noreferrer">Berkeley paper auto-generates 6,575 fine-tuning… · AGI Hunt</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#AI safety</code>, <code>#fine-tuning datasets</code>, <code>#model evaluation</code>, <code>#ICLR research</code></p></div></article></div></section>
+  <footer class="footer">Generated by Horizon · 2027-01-01</footer>
+</main>
+
+<button id="topBtn" class="top-btn" type="button" title="返回顶部">↑</button>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('horizon-theme');
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('horizon-theme', next);
+  });
+
+  const pills = document.querySelectorAll('#filterPills .pill');
+  const groups = document.querySelectorAll('.section-group');
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    const target = p.dataset.filter;
+    groups.forEach(g => {
+      g.classList.toggle('hidden', target !== 'all' && g.dataset.section !== target);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  const sel = document.getElementById('archiveSelect');
+  sel.addEventListener('change', () => { if (sel.value) location.href = sel.value; });
+  fetch('archive.json').then(r => r.ok ? r.json() : null).then(list => {
+    if (!Array.isArray(list) || !list.length) return;
+    const current = "2027-01-01-zh.html";
+    sel.innerHTML = '';
+    list.forEach(item => {
+      const opt = document.createElement('option');
+      opt.value = item.file;
+      opt.textContent = item.date + ' (' + (item.count ?? '?') + '条)';
+      if (item.file === current) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }).catch(() => {});
+
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => { topBtn.classList.toggle('show', window.scrollY > 360); }, { passive: true });
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+</script>
+</body>
+</html>
