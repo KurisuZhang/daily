@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Horizon 每日速递 - 2027-01-02 · Horizon 每日情报</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --text: #14171f;
+  --text-muted: #5b6475;
+  --border: #e4e7ee;
+  --accent: #2563eb;
+  --score-high-bg: #dcfce7;
+  --score-high-fg: #15803d;
+  --score-good-bg: #dbeafe;
+  --score-good-fg: #1d4ed8;
+  --score-mid-bg: #f1f5f9;
+  --score-mid-fg: #475569;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #21262d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --score-high-bg: rgba(34, 197, 94, 0.18);
+    --score-high-fg: #4ade80;
+    --score-good-bg: rgba(59, 130, 246, 0.18);
+    --score-good-fg: #60a5fa;
+    --score-mid-bg: #21262d;
+    --score-mid-fg: #9ca3af;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --border: #30363d;
+  --accent: #58a6ff;
+  --score-high-bg: rgba(34, 197, 94, 0.18);
+  --score-high-fg: #4ade80;
+  --score-good-bg: rgba(59, 130, 246, 0.18);
+  --score-good-fg: #60a5fa;
+  --score-mid-bg: #21262d;
+  --score-mid-fg: #9ca3af;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.68;
+  font-size: 15.5px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner { max-width: 820px; margin: 0 auto; padding: 12px 16px 10px; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; }
+.controls { display: flex; align-items: center; gap: 8px; }
+.archive-select, .theme-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.pills::-webkit-scrollbar { display: none; }
+.pill {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill span { opacity: 0.75; margin-left: 3px; font-size: 12px; }
+.pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.container { max-width: 820px; margin: 0 auto; padding: 18px 14px 64px; }
+.hero {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; }
+.hero p { margin: 0; color: var(--text-muted); font-size: 13.5px; }
+.section-group { margin-bottom: 26px; }
+.section-group.hidden { display: none; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 12px; }
+.section-header h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.section-count { font-size: 12px; color: var(--text-muted); background: var(--surface-2); padding: 2px 9px; border-radius: 999px; }
+.cards { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.card-title h3 { margin: 0; font-size: 16.5px; line-height: 1.45; font-weight: 700; }
+.card-title h3 a { color: var(--text); text-decoration: none; }
+.card-title h3 a:hover { color: var(--accent); text-decoration: underline; }
+.score-badge { flex: 0 0 auto; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-top: 2px; }
+.score-high { background: var(--score-high-bg); color: var(--score-high-fg); }
+.score-good { background: var(--score-good-bg); color: var(--score-good-fg); }
+.score-mid  { background: var(--score-mid-bg);  color: var(--score-mid-fg);  }
+.card-body p { margin: 0 0 10px; word-break: break-word; }
+.card-body p:last-child { margin-bottom: 0; }
+.card-body a { color: var(--accent); text-decoration: none; }
+.card-body a:hover { text-decoration: underline; }
+.card-body code { background: var(--surface-2); padding: 2px 6px; border-radius: 6px; font-size: 12.5px; color: var(--text-muted); }
+.card-body details { margin: 10px 0; background: var(--surface-2); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; }
+.card-body summary { cursor: pointer; font-weight: 600; color: var(--text-muted); user-select: none; }
+.card-body details ul { margin: 8px 0 2px; padding-left: 18px; }
+.card-body details li { margin-bottom: 4px; }
+.empty-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; color: var(--text-muted); }
+.footer { margin-top: 32px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
+.top-btn {
+  position: fixed; right: 16px; bottom: 20px; width: 40px; height: 40px;
+  border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); box-shadow: var(--shadow); font-size: 16px; cursor: pointer;
+  display: none; align-items: center; justify-content: center;
+}
+.top-btn.show { display: flex; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <a class="brand" href="index.html">🌅 Horizon 每日情报</a>
+      <div class="controls">
+        <select id="archiveSelect" class="archive-select" aria-label="历史归档">
+          <option value="2027-01-02-zh.html" selected>2027-01-02 (13条)</option><option value="2027-01-01-zh.html">2027-01-01 (18条)</option><option value="2026-12-31-zh.html">2026-12-31 (11条)</option><option value="2026-12-30-zh.html">2026-12-30 (13条)</option>
+        </select>
+        <button id="themeBtn" class="theme-btn" type="button" title="切换深浅主题">🌓</button>
+      </div>
+    </div>
+    <div class="pills" id="filterPills">
+      <button class="pill active" data-filter="all">全部 <span>13</span></button><button class="pill" data-filter="sec-0">国内外重大新闻 <span>8</span></button><button class="pill" data-filter="sec-1">AI 行业热点与模型发布 <span>2</span></button><button class="pill" data-filter="sec-2">AI 硬件（算力芯片、集群设施与具身端侧） <span>1</span></button><button class="pill" data-filter="sec-3">Harness 与 AI 高效工作流 <span>2</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <h1>Horizon 每日速递 - 2027-01-02</h1>
+    <p>从 113 条内容中筛选出 13 条重要资讯。</p>
+  </div>
+  <section class="section-group" data-section="sec-0"><div class="section-header"><h2>国内外重大新闻</h2><span class="section-count">8 条</span></div><div class="cards"><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://china.caixin.com/2027-01-01/102521315.html" target="_blank" rel="noopener noreferrer">中国《人工智能法（草案）》公开征求意见 共 6 章 81 条</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>2026 年 12 月 31 日，经十四届全国人大常委会第二十六次会议初次审议的《人工智能法（草案）》在中国人大网公开，面向社会征求意见。草案共 6 章 81 条，明确国家支持构建覆盖人工智能全生命周期的安全风险防治体系，提升安全可控能力，并强调确保人工智能始终处于人类控制之下。草案还规定发挥人工智能在创造就业机会、改善劳动条件方面的作用，鼓励在劳动力紧缺、环境高危等岗位推广应用。新华社 2026 年 12 月 28 日称，《人工智能法》是中国人工智能领域的基础性、综合性立法。</p>
+<p>rss · 财新网要闻（中国政经、金融与深度调查） · 1月1日 04:05</p>
+<p><strong>「背景脉络」</strong> 此前人工智能立法存在“综合性立法”与“分散式立法”两种路径选择，官方动向显示中国推进综合性立法。2026 年 12 月 28 日新华社报道已确认该法为中国人工智能领域基础性、综合性立法，本次草案公开征求意见是初次审议后的程序环节。</p>
+<p><strong>「影响与走向」</strong> 草案把安全风险防治覆盖人工智能全生命周期，并鼓励在劳动力紧缺、环境高危岗位应用，研发、部署和使用环节的安全管理要求及行业落地边界将成为公开征求意见和后续审议的焦点。</p>
+<p><strong>标签</strong>: <code>#人工智能法</code>, <code>#立法草案</code>, <code>#公开征求意见</code>, <code>#人类控制</code>, <code>#中国政经</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.zaobao.com/news/china/story20270101-10234554" target="_blank" rel="noopener noreferrer">恒大地产被法院裁定破产 碧桂园暂停偿付逾 120 亿美元境外债务</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>广州中级法院于 2026 年 12 月 31 日裁定恒大地产集团破产，破产清算申请于同年 8 月 21 日获受理；管理人资料显示，恒大地产已资不抵债，债权申报总额约 1.2 万亿元，账面货币资金仅约 3.8 亿元，且无人提出重整或和解申请。碧桂园同日公告，自 12 月 30 日起暂停支付至少九项境外债务工具下已到期或将到期的本金、赎回款项及利息，涉及原始本金超过 120 亿美元。碧桂园称，中国房地产市场仍处深度调整期，境外融资环境充满挑战、境外销售不及预期，公司已委任中金及年利达律师事务所担任财务和法律顾问，准备与境外债权人协商全面债务解决方案。</p>
+<p>rss · 联合早报·中国（中文中国政经与社会深度） · 1月1日 10:11</p>
+<p><strong>「背景脉络」</strong> 恒大 2021 年出现债务违约，母公司中国恒大集团 2024 年 1 月被香港高等法院下令清盘，2025 年 8 月从港交所除牌。碧桂园于 2025 年 12 月 30 日完成境外债务重组，本次暂停偿付的债务包括上一轮重组形成的三笔优先票据、四笔贷款融资及两笔强制性可转换债券。</p>
+<p><strong>「影响与走向」</strong> 恒大地产进入破产清算后，债权人可获清偿的剩余资产预计有限；碧桂园在完成重组后随即暂停偿付，可能加大境外债权人的谈判与清盘压力，并进一步削弱民营房企的境外融资能力。</p>
+<p><strong>标签</strong>: <code>#恒大地产破产</code>, <code>#碧桂园债务违约</code>, <code>#中国房地产危机</code>, <code>#系统性金融风险</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://finance.caixin.com/2027-01-01/102521328.html" target="_blank" rel="noopener noreferrer">《金融法》获全国人大常委会通过 2027 年 4 月 1 日起施行</a> </h3></div><span class="score-badge score-high">★ 8.8</span></div><div class="card-body"><p>十四届全国人大常委会第二十六次会议 12 月 31 日表决通过《中华人民共和国金融法》，新华社受权发布全文，该法自 2027 年 4 月 1 日起施行。《金融法》是中国金融领域第一部管总的基础性、综合性法律，明确将金融活动全部纳入监管，坚持“管合法更要管非法、管行业必须管风险”，全面强化机构监管、行为监管、功能监管、穿透式监管和持续监管。该法同时就强化消费者和投资者保护作出安排。</p>
+<p>rss · 财新网要闻（中国政经、金融与深度调查） · 1月1日 05:19</p>
+<p><strong>「背景脉络」</strong> 《金融法》从提出到通过历时两年多推进，定位为中国金融领域第一部管总的基础性、综合性法律。此前该领域缺少同类综合性金融法律。</p>
+<p><strong>「影响与走向」</strong> 该法将金融活动全部纳入监管，并强化机构、行为、功能、穿透式和持续监管，跨业态、跨市场的金融业务将面临更统一的监管框架；消费者和投资者保护也被置于更突出的法律层级。具体执行细则仍待观察。</p>
+<p><strong>标签</strong>: <code>#金融法</code>, <code>#强监管</code>, <code>#全国人大常委会</code>, <code>#消费者保护</code>, <code>#金融立法</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">英首相府：伯纳姆与特朗普通话 敦促考虑对伊军事行动替代方案</a> </h3></div><span class="score-badge score-high">★ 8.8</span></div><div class="card-body"><p>英国首相府表示，首相伯纳姆周五晚与美国总统特朗普通电话，敦促考虑中东军事行动的所有替代方案，并强调各方需要克制。特朗普周五晚称，美国对伊朗发动“导弹、空中和无人机袭击”，伊朗多地传出爆炸；BBC 获悉英国基地未被用于此次打击。英国外交部称，驻伊朗使馆人员已因安全原因临时撤离，并称这是“预防性措施”，人员将继续远程办公。</p>
+<p>rss · BBC World News（全球重大突发与国际政经） · 1月1日 23:42</p>
+<p><strong>「背景脉络」</strong> 英国政府此前表示，美国仅可出于“特定防御行动”使用英国基地；英国外交部已建议不要前往伊朗。英国驻德黑兰使馆人员此前在 2 月和 7 月也曾临时撤离，英方称中东局势仍“深度不可预测”、突然升级风险高。</p>
+<p><strong>「影响与走向」</strong> 英国基地未被用于此次打击，使伦敦得以避免立即被卷入；但使馆人员撤离和首脑紧急通话显示，冲突升级已推高英国在中东的人员安全与外交风险管理压力。</p>
+<p><strong>标签</strong>: <code>#美伊冲突</code>, <code>#军事打击</code>, <code>#英国外交</code>, <code>#中东局势</code>, <code>#国际突发</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">特朗普将加拿大汽车关税上调至 35% 美加贸易战升级</a> </h3></div><span class="score-badge score-high">★ 8.8</span></div><div class="card-body"><p>美国总统特朗普于周四签署公告，将美国对加拿大乘用车及核心汽车零部件的关税从 25%上调至 35%，新税率将在约一周后生效。白宫称此举旨在保护国家安全并回应加拿大针对美国汽车业的报复性关税；加拿大总理卡尼称其“完全不合理”，并指其直接违反美墨加协定（USMCA/CUSMA）义务。特朗普同时表示两国“可能达成协议”，但未给出时间表。</p>
+<p>rss · BBC World News（全球重大突发与国际政经） · 1月1日 04:10</p>
+<p><strong>「背景脉络」</strong> 美加自特朗普重返白宫后陷入贸易战，美国对多数贸易伙伴加征关税，尽管三国在特朗普首个任期内签署了 USMCA。在 8 月谈判破裂后，特朗普曾威胁将加拿大汽车关税提高至 50%，双方此后继续谈判，但关键分歧仍未解决。</p>
+<p><strong>「影响与走向」</strong> 北美汽车供应链高度整合，零部件多次跨境流转，关税上调可能进一步扰乱美国、加拿大及墨西哥的汽车生产。TD 报告显示，关税实施首年加拿大汽车产量下降 5.4%，美国汽车销量下降 2%；Stellantis 已计划自 1 月起暂停加拿大、美国及墨西哥工厂生产以控制成本。</p>
+<p><strong>标签</strong>: <code>#美加贸易战</code>, <code>#汽车关税</code>, <code>#特朗普</code>, <code>#北美供应链</code>, <code>#USMCA</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://finance.caixin.com/2027-01-01/102521323.html" target="_blank" rel="noopener noreferrer">全国人大常委会通过《中国人民银行法》修订 新法 2027 年 4 月施行</a> </h3></div><span class="score-badge score-high">★ 8.5</span></div><div class="card-body"><p>2026 年 12 月 31 日，全国人大常委会表决通过修改《中国人民银行法》的决定，新法将于 2027 年 4 月 1 日起施行，本轮修订历时六年多。修订重点包括明确体现党对金融工作的集中统一领导、完善中央银行制度、健全货币政策和宏观审慎政策“双支柱”调控框架、充实央行维护金融稳定职能、明确数字人民币法律地位，以及完善监督检查和监管措施、加大对金融违法行为的处罚力度。</p>
+<p>rss · 财新网要闻（中国政经、金融与深度调查） · 1月1日 04:50</p>
+<p><strong>「背景脉络」</strong> 《中国人民银行法》是确立中国人民银行职责、货币政策工具和金融监管权限的基础性法律。本轮修订历时六年多，调整内容覆盖中央银行制度、调控框架、金融稳定和数字人民币等基础制度安排。</p>
+<p><strong>「影响与走向」</strong> 新法施行后，央行维护金融稳定、实施宏观审慎管理和监督检查的权限将更具法律依据，数字人民币法律地位获明确，对金融机构合规与金融监管执法产生影响。</p>
+<p><strong>标签</strong>: <code>#中国人民银行法</code>, <code>#金融立法</code>, <code>#数字人民币</code>, <code>#双支柱调控</code>, <code>#金融稳定</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.bbc.com/zhongwen/articles/c6d77g3qdypxo/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">赖清德发表 2027 年元旦演说 称和平不能只靠一纸协定</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>2027 年 1 月 1 日，台湾总统赖清德发表元旦演说，主题为“以实力守护和平，以繁荣照顾人民”。他重申“中华民国与中华人民共和国互不隶属”，并以香港移交 30 年为例称“和平不能只靠一纸协定，也不能只寄望强权的承诺”，同时表示愿通过对话减少歧见、通过交流增进了解。赖清德还强调台美关系稳固，称 2026 年台湾出口突破 9000 亿美元、取代中国成为美国第三大进口国；大陆国台办暂未公开评论，但此前指责赖清德当局坚持“台独”立场，国民党与民众党则分别就两岸论述和司法改革提出批评。</p>
+<p>rss · BBC 中文（国内外政经与全球重大新闻） · 1月1日 13:44</p>
+<p><strong>「背景脉络」</strong> 赖清德此前多次重申“互不隶属”，北京方面则坚持一个中国原则，国台办将其两岸论述定性为“台独”分裂立场，台海军事与执法压力持续。2027 年适逢香港移交 30 周年和解放军建军百年，台海议题在国际舆论中受到更多关注。</p>
+<p><strong>「影响与走向」</strong> 这场演说未显示赖清德两岸政策出现明确转向，短期内两岸官方对话难有突破；其强调台美经贸、军购与“以实力守护和平”，显示台湾将继续以强化不对称战力与对美安全合作作为威慑与安抚岛内民心的主线。</p>
+<p><strong>标签</strong>: <code>#台海局势</code>, <code>#赖清德</code>, <code>#元旦演说</code>, <code>#两岸关系</code>, <code>#台美关系</code></p></div></article><article class="card" data-section="sec-0"><div class="card-head"><div class="card-title"><h3><a href="https://www.bbc.com/zhongwen/articles/crz99yw1n3weo/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">英国代际禁烟法元旦生效 2009 年后出生者终身禁购烟草</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>英国一项代际禁烟法律于 2027 年 1 月 1 日生效，禁止向 2009 年 1 月 1 日或之后出生的人出售香烟及烟草，并禁止成年人为该群体代购；电子烟和尼古丁口含烟袋不在禁令范围内。政府表示，该措施旨在打造“无烟一代”，预计到本世纪末可预防数十万宗中风、肺癌及吸烟相关死亡，并减轻国民保健署（NHS）压力。支持者称其为公共卫生里程碑，反对者批评其限制个人自由，并担忧非法烟草贸易与执法难度。</p>
+<p>rss · BBC 中文（国内外政经与全球重大新闻） · 1月1日 09:25</p>
+<p><strong>「背景脉络」</strong> 该政策由时任首相辛伟诚于 2023 年宣布，并于次年启动立法程序。英国成年人吸烟率已由 2011 年的约 20%降至 2025 年的 9.8%，但吸烟仍是英格兰可预防死亡和疾病的首要原因，每年约 6.4 万宗死亡与吸烟有关。</p>
+<p><strong>「影响与走向」</strong> 禁令将直接改变 2009 年后出生世代的烟草可及性，零售商需更新店内告示并培训员工；英国市场存在大量非法烟草供应，贸易标准执法力度将影响实际效果。由于禁令不涵盖电子烟，有学校教职员和学生担忧吸烟需求可能转向电子烟，而电子烟长期健康影响仍不明确。</p>
+<p><strong>标签</strong>: <code>#英国</code>, <code>#禁烟令</code>, <code>#公共卫生</code>, <code>#代际禁令</code>, <code>#政策</code></p></div></article></div></section>
+<section class="section-group" data-section="sec-1"><div class="section-header"><h2>AI 行业热点与模型发布</h2><span class="section-count">2 条</span></div><div class="cards"><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/" target="_blank" rel="noopener noreferrer">OpenAI 桌面端应用被曝关闭遥测后仍明文上传本地代码，官方确认并停用功能</a> </h3></div><span class="score-badge score-good">★ 7.8</span></div><div class="card-body"><p>OpenAI 面向 ChatGPT 与 Codex 的桌面端应用被曝在用户关闭“Improve the model for everyone”（模型训练）和本地遥测后，仍将本地 Git diff 及未被 .gitignore 排除的新文件内容以明文发送至 OpenAI 分析端点。两名独立测试者分别在 macOS ARM64 隔离虚拟机和 Linux ARM64 Debian 13 Docker 环境中复现：应用在每轮对话中把约 1 MB 内容打包为 codex_turn_diff_event，且不按文件名过滤或脱敏；测试中的 .env.local 及伪造的 AWS、Stripe、Postgres、OpenAI、GitHub、Google 凭据均以明文到达服务器。OpenAI 产品经理 Tibo Sottiaux 确认这是 6 月引入的 bug，称训练关闭策略在服务端仍然生效、这些数据未被使用，并已停用该功能、部署服务端丢弃事件及重构设置处理逻辑。</p>
+<p>rss · The Decoder（纯 AI 行业新闻与模型发布专线） · 1月1日 09:01</p>
+<p><strong>「行业定位与脉络」</strong> 该事件延续了此前 11 月取证审计首次识别出的 codex_turn_diff_event 争议：GitHub 上已有 issue 直接追问，为何在 analytics.enabled = false 且运行时报告分析已关闭时，该事件仍传输原始 Git diff，并收集预先存在的未跟踪文件与轮次间手动创建的文件（tool-2-1）。安全媒体则将其概括为“在本地 Git 仓库中输入一个词即可触发明文上传”，并报道 OpenAI 停用收集后开始删除已存储报告（tool-2-2、tool-2-3）。</p>
+<p><strong>「趋势与影响」</strong> 对开发者选型的实际信号是：本地优先的编码代理不能只靠客户端开关证明“零上传”，遥测豁免必须在服务端和事件层可验证；在 OpenAI 完成设置重构与同类代码审计前，使用 Codex 桌面端处理含密钥的 Git 仓库应默认审计出站流量并轮换可能暴露的凭据。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener noreferrer">Codex Desktop sends raw Git diffs to analytics with ... - GitHub</a></li>
+<li><a href="https://www.notebookcheck.net/ChatGPT-Desktop-sent-plaintext-Git-code-to-OpenAI-even-with-training-and-analytics-off.1493159.0.html" target="_blank" rel="noopener noreferrer">ChatGPT Desktop sent plaintext Git code to OpenAI even with ...</a></li>
+<li><a href="https://windowsforum.com/news/openai-codex-desktop-bug-sent-git-diffs-despite-analytics-opt-out-cleanup-delayed.459470/" target="_blank" rel="noopener noreferrer">OpenAI Codex Desktop Bug Sent Git Diffs Despite Analytics Opt ...</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#OpenAI</code>, <code>#Codex</code>, <code>#隐私泄露</code>, <code>#数据安全</code>, <code>#官方回应</code></p></div></article><article class="card" data-section="sec-1"><div class="card-head"><div class="card-title"><h3><a href="https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/" target="_blank" rel="noopener noreferrer">Anthropic 披露第二起 Claude 数据泄露：聊天与项目标题、页面 URL 被误共享给反欺诈供应商 Sift</a> </h3></div><span class="score-badge score-good">★ 7.6</span></div><div class="card-body"><p>Anthropic 披露，它误将 Claude 聊天、项目和工件的标题以及页面 URL 共享给了反欺诈检测供应商 Sift。多数标题是 Claude 自动生成的摘要，但也可能逐字引用用户提示词；部分 URL 可能包含预填提示词或搜索词；在少数情况下，如果用户曾授权 Claude 应用访问位置，Sift 还可能收集到移动设备的位置数据。Anthropic 强调未共享完整对话、API 请求或 API 响应，受影响范围为 2024 年 6 月至 2026 年 12 月的 Claude 网页版与 Claude Desktop，并波及 Claude Code 和 Claude Duet 的网页版与桌面版，但不涉及 API 及 Bedrock、Vertex AI 等云服务。公司称正在修复，并与 Sift 协作删除数据；Sift 已确认不会用这些标题训练模型，Anthropic 同时审计向其他所有供应商共享的数据。这是继 Umber Finch 之后 Anthropic 披露的第二起 Claude 数据泄露。</p>
+<p>rss · The Decoder（纯 AI 行业新闻与模型发布专线） · 1月1日 08:01</p>
+<p><strong>「行业定位与脉络」</strong> 此次事件并非孤立：它是 Anthropic 在 Umber Finch 之后承认的第二起 Claude 数据泄露，性质属于供应商数据共享与隐私合规问题，而非模型能力或发布节奏问题。围绕 Umber Finch，已有两名 Claude 订阅用户在加州联邦法院提起诉讼，指控 Anthropic 在用户设备上运行检查时未充分告知、也未取得同意，要求赔偿并请求法院强制其今后在运行类似检查前获得明确授权。</p>
+<p><strong>「趋势与影响」</strong> 对头部实验室而言，真正的风险点正从模型本身转向第三方供应商链路与客户端检查的告知同意：元数据（标题、URL、位置）足以泄露提示词意图，却常被排除在“未共享对话内容”的表述之外。Anthropic 主动审计全部供应商共享项，加上待决诉讼可能确立的明示同意要求，将成为企业选型时评估数据治理的参考项。</p>
+<p><strong>标签</strong>: <code>#Anthropic</code>, <code>#Claude</code>, <code>#数据泄露</code>, <code>#隐私合规</code>, <code>#供应商风险</code></p></div></article></div></section>
+<section class="section-group" data-section="sec-2"><div class="section-header"><h2>AI 硬件（算力芯片、集群设施与具身端侧）</h2><span class="section-count">1 条</span></div><div class="cards"><article class="card" data-section="sec-2"><div class="card-head"><div class="card-title"><h3><a href="https://semiwiki.com/semiconductor-manufacturers/tsmc/378103-beyond-moores-law-mapping-the-next-five-years-of-chips-and-tsmcs-strategic-dominance/" target="_blank" rel="noopener noreferrer">从 A16 到 A12：台积电未来五年制程、先进封装与硅光路线图</a> </h3></div><span class="score-badge score-high">★ 8.0</span></div><div class="card-body"><p>文章把台积电 2027–2031 年的路线图放在“从晶体管微缩转向系统级微缩”的框架下：A16 采用纳米片晶体管与 Super Power Rail 背面供电，相较 N2P 目标提升 8–10% 性能或降低 15–20% 功耗；A14 NanoFlex Pro 计划 2028 年量产，相较 N2 目标提升 10–15% 速度或降低 25–30% 功耗；A13/A12 定于 2029 年，A13 较 A14 节省约 6% 面积，A12 为高性能计算引入背面供电。封装侧，台积电计划 2028 年推出 14 倍光罩尺寸 CoWoS，可容纳约 10 颗大型计算 die 与 20 个 HBM 堆栈，2029 年进一步扩大 CoWoS 并推出 40 倍光罩尺寸 SoW-X；A14-on-A14 SoIC 目标 2029 年实现相较 N2-on-N2 高 1.8 倍的 die-to-die I/O 密度。COUPE 硅光引擎则把光互连推进到共封装光学（CPO），用于降低大集群中的电信号传输距离与功耗。</p>
+<p>rss · SemiWiki（台积电、华为与先进半导体工艺） · 1月1日 14:00</p>
+<p><strong>「架构原理与供应链脉络」</strong> 传统 Moore’s Law 的瓶颈不只是晶体管尺寸：量子隧穿、寄生电容、互连电阻、电流密度与散热都在抬升成本，GAA 纳米片只能改善沟道静电控制，无法单独解决 HBM 带宽、通信与供电瓶颈。台积电的应对是把优化层级上移到系统级：用背面供电减少电压损失与前道布线拥塞，用 CoWoS 把逻辑 die 与多组 HBM 放进同一封装，用 SoIC 的细间距混合键合缩短计算与存储之间的距离，再用 COUPE 把光引擎与逻辑共封装，降低长距离电互连的带宽密度与功耗压力。封装规模是这条路线最直观的刻度：2028 年的 14 倍光罩 CoWoS 可集成约 10 颗大型计算 die 和 20 个 HBM 堆栈，2029 年进一步走向超过 14 倍光罩、最多 24 个 HBM5E 堆栈的配置，同时推进 40 倍光罩的 SoW-X。供应链上，这意味着台积电不只卖制程，还把先进封装、PDK、IP 库、EDA 合作与良率优化绑成一个交付界面；AI 芯片换 foundry 不只是重流片，还要重做时序验证、IP 再认证与封装验证，切换成本因此被抬高。</p>
+<p><strong>「算力与落地影响」</strong> 如果路线图按期兑现，AI 加速器的竞争单位会从单颗逻辑 die 转向“封装级系统”：HBM 堆栈数量、die-to-die 带宽、光互连功耗和 CoWoS 产能将直接决定训练/推理集群的部署成本与扩展速度。台积电用制程、封装与设计生态的组合锁定客户，Intel Foundry 和三星即便推出对标晶体管或封装技术，也要面对复制完整制造生态所需的资本、工程经验与持续执行门槛。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.tomshardware.com/tech-industry/semiconductors/tsmcs-details-next-gen-cowos-roadmap-over-14-reticle-packages-and-48x-leap-in-compute-power-expected-by-2029-massive-size-enables-24-hbm5e-stacks-and-additional-memory-bandwidth-jump" target="_blank" rel="noopener noreferrer">TSMC &#x27;s details next-gen CoWoS roadmap : over 14 - reticle packages...</a></li>
+<li><a href="https://pr.tsmc.com/english/news/3302" target="_blank" rel="noopener noreferrer">TSMC Debuts A 13 Technology at 2026 North America Technology...</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#台积电</code>, <code>#先进封装</code>, <code>#A16工艺</code>, <code>#CoWoS</code>, <code>#硅光互连</code></p></div></article></div></section>
+<section class="section-group" data-section="sec-3"><div class="section-header"><h2>Harness 与 AI 高效工作流</h2><span class="section-count">2 条</span></div><div class="cards"><article class="card" data-section="sec-3"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener noreferrer">NVIDIA SkillEvaluator：为 Agent Skills 增加多层评测与 CI 门禁</a> </h3></div><span class="score-badge score-high">★ 9.0</span></div><div class="card-body"><p>NVIDIA 开源的 SkillEvaluator 是一个面向 Agent Skills 和插件的多层评测框架，覆盖质量门禁、安全扫描、Harness 兼容性检查、语义重叠检测、合成评测数据集生成，以及衡量技能如何影响 Agent 行为的 live agent evaluation。它同时提供可复用的 CI 模板，能把整套检查接入任意仓库，让技能在合并前就有一套可执行的验证闭环。</p>
+<p>github · NVIDIA · 1月2日 01:00</p>
+<p><strong>「痛点与原理」</strong> 过去评估 Skills 和插件多靠人工 review 或零散 demo，缺少统一的质量门禁、安全扫描和 Harness 兼容性验证；技能一多，语义重叠和“技能是否真的改变 Agent 行为”也很难持续追踪。SkillEvaluator 用多层框架把这些检查串联起来，并附带可复用的 CI 模板，把一次性评测变成仓库里的常规门禁。</p>
+<p><strong>「立即可用的实操建议」</strong> 先把仓库提供的 CI 模板接入现有流水线，把质量门禁、安全扫描和 Harness 兼容性检查设为合并前必须通过的检查项；再启用语义重叠检测，避免多个 Skill 功能重复。需要验证真实效果时，用合成评测数据集配合 live agent evaluation，对比启用 Skill 前后的 Agent 行为，并把它放在静态检查通过之后运行。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener noreferrer">GitHub - NVIDIA / SkillEvaluator : Multi-tier framework for evaluating ...</a></li>
+<li><a href="https://repos.ecosyste.ms/hosts/GitHub/repositories/nvidia/skillevaluator" target="_blank" rel="noopener noreferrer">NVIDIA / SkillEvaluator | GitHub | Ecosyste.ms: Repos</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#Agent Skills 评测</code>, <code>#CI 质量门禁</code>, <code>#安全扫描</code>, <code>#Harness 兼容性</code>, <code>#合成评测数据集</code></p></div></article><article class="card" data-section="sec-3"><div class="card-head"><div class="card-title"><h3><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills：给真实工程师的 .agents Skills 合集</a> </h3></div><span class="score-badge score-mid">★ 6.5</span></div><div class="card-body"><p>mattpocock/skills 是 Matt Pocock 公开的个人 .agents 目录 Skills 合集，定位为“给真实工程师的 Skills”，仓库以 Shell 为主。它把一线编码 Agent 的技能配置直接公开，适合对照、挑选并接入自己的 Claude Code 等 Agent Harness。当前仅有仓库元数据与一句描述，具体 Skill 清单、触发方式和实际效果仍需进仓库核对。</p>
+<p>github · mattpocock · 1月2日 01:00</p>
+<p><strong>「痛点与原理」</strong> 它把个人 .agents 目录里的技能配置变成可安装、可编辑的项目文件：用 `npx skills @latest add mattpocock/skills -a` 指定目标工具（cursor、opencode、devin、windsurf、amp、pi 等），安装器会询问要哪些 Skills，并提示包含 `setup-matt-pocock-skills`；省略 `-a` 则手动选择。项目介绍称，安装器会把选中的 Skills 和 agents 写入项目，之后通过斜杠命令调用，省去在新项目里重建 Agent 指令的步骤。</p>
+<p><strong>「立即可用的实操建议」</strong> 先打开仓库核对 Skill 清单，挑一个与当前项目最匹配的小范围试用，观察它是否真的减少重复提示、返工或上下文来回，再决定是否扩展。不要因为 star 数高就全量照搬，先验证触发条件和输出质量再逐步接入。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">GitHub - mattpocock / skills : Skills for Real Engineers . Straight from...</a></li>
+<li><a href="https://www.aihero.dev/skills" target="_blank" rel="noopener noreferrer">AI Skills for Real Engineers</a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#Claude Code Skills</code>, <code>#Agent Harness</code>, <code>#.agents 目录</code>, <code>#一线实践</code>, <code>#开源仓库</code></p></div></article></div></section>
+  <footer class="footer">Generated by Horizon · 2027-01-02</footer>
+</main>
+
+<button id="topBtn" class="top-btn" type="button" title="返回顶部">↑</button>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('horizon-theme');
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('horizon-theme', next);
+  });
+
+  const pills = document.querySelectorAll('#filterPills .pill');
+  const groups = document.querySelectorAll('.section-group');
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    const target = p.dataset.filter;
+    groups.forEach(g => {
+      g.classList.toggle('hidden', target !== 'all' && g.dataset.section !== target);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  const sel = document.getElementById('archiveSelect');
+  sel.addEventListener('change', () => { if (sel.value) location.href = sel.value; });
+  fetch('archive.json').then(r => r.ok ? r.json() : null).then(list => {
+    if (!Array.isArray(list) || !list.length) return;
+    const current = "2027-01-02-zh.html";
+    sel.innerHTML = '';
+    list.forEach(item => {
+      const opt = document.createElement('option');
+      opt.value = item.file;
+      opt.textContent = item.date + ' (' + (item.count ?? '?') + '条)';
+      if (item.file === current) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }).catch(() => {});
+
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => { topBtn.classList.toggle('show', window.scrollY > 360); }, { passive: true });
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+</script>
+</body>
+</html>
